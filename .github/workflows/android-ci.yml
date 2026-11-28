@@ -271,8 +271,7 @@ jobs:
           emulator-boot-timeout: 1200
           script: |
             set +e
-            ./gradlew :app:connectedDebugAndroidTest \
-              -Pandroid.testInstrumentationRunnerArguments.class=com.yujian.fishmasklab.runtime.FishClassifierFourPhotoInstrumentationTest
+            ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.yujian.fishmasklab.runtime.FishClassifierFourPhotoInstrumentationTest
             test_status=$?
             mkdir -p app/build/api36-instrumentation
             adb exec-out run-as com.yujian.fishmasklab cat files/fish_classifier_regression/four_photo_results.json \
