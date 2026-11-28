@@ -110,6 +110,7 @@ class FishClassifierFourPhotoInstrumentationTest {
           assertTrue(classified.top3.all { it.displayNameZh.isNotBlank() })
           classifiedCount++
           record.put("status", classified.status.name)
+            .put("modelSha256", classified.modelSha256)
             .put("crop", JSONArray().put(classified.cropRect.left).put(classified.cropRect.top)
               .put(classified.cropRect.right).put(classified.cropRect.bottom))
             .put("classifierDurationMs", classified.latencyMs)
