@@ -222,8 +222,6 @@ jobs:
   api36-classifier-regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    env:
-      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout exact Main commit
         uses: actions/checkout@v4
@@ -249,6 +247,16 @@ jobs:
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Grant hosted runner access to KVM
+        run: |
+          if [ ! -e /dev/kvm ]; then
+            echo "KVM device is unavailable on this hosted runner" >&2
+            exit 1
+          fi
+          sudo chmod a+rw /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          ls -l /dev/kvm
 
       - name: Run real classifier regression on API 36 emulator
         id: api36
