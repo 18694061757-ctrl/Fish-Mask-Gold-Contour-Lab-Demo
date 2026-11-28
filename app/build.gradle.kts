@@ -99,7 +99,7 @@ android {
           testTask.systemProperty("onnxruntime.native.path", ortNativeDir.absolutePath)
         }
         // Use the Robolectric maintainer's recommended mirror for its runtime Android framework JARs.
-        testTask.systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository")
+        testTask.systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository/public")
         testTask.systemProperty("robolectric.dependency.repo.id", "public")
         System.getProperty("fishmask.evidence.dir")?.let {
           testTask.systemProperty("fishmask.evidence.dir", it)
