@@ -98,10 +98,9 @@ android {
           testTask.dependsOn("prepareOrtHostNatives")
           testTask.systemProperty("onnxruntime.native.path", ortNativeDir.absolutePath)
         }
-        // Robolectric defaults to repo1.maven.org for its runtime Android framework JAR.
-        // Use Maven Central's canonical host to avoid repo1 rate limiting in hosted CI.
-        testTask.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
-        testTask.systemProperty("robolectric.dependency.repo.id", "central")
+        // Use the Robolectric maintainer's recommended mirror for its runtime Android framework JARs.
+        testTask.systemProperty("robolectric.dependency.repo.url", "https://maven.aliyun.com/repository")
+        testTask.systemProperty("robolectric.dependency.repo.id", "public")
         System.getProperty("fishmask.evidence.dir")?.let {
           testTask.systemProperty("fishmask.evidence.dir", it)
         }

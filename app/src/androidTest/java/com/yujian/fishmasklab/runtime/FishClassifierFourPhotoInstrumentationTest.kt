@@ -154,7 +154,7 @@ class FishClassifierFourPhotoInstrumentationTest {
   }
 
   @Test
-  fun classifierInferenceStartsFromDetectionReadyBeforeSlimSamPreprocessing() = runBlocking {
+  fun classifierInferenceStartsFromDetectionReadyBeforeSlimSamPreprocessing() = runBlocking<Unit> {
     val instrumentation = InstrumentationRegistry.getInstrumentation()
     val targetContext = instrumentation.targetContext
     val fixtureBytes = instrumentation.context.assets.open("preset_fish.jpg").use { it.readBytes() }
