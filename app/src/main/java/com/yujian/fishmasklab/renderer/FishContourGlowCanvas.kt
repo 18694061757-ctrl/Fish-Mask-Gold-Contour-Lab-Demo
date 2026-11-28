@@ -18,9 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
+import com.yujian.fishmasklab.domain.BoundaryTerminationReason
 import com.yujian.fishmasklab.domain.ContourData
 import com.yujian.fishmasklab.domain.FrozenContourConfig
 import com.yujian.fishmasklab.domain.ImageCoordinateMapper
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.min
@@ -46,6 +48,40 @@ private class CachedContourRenderResources(
   val glintPaint: Paint,
 )
 
+data class ContourDrawReceiptRecord(
+  val contourIdentity: String,
+  val frameTimestampNs: Long,
+  val displayRect: ImageCoordinateMapper.DisplayPhotoRect,
+)
+
+/** Thread-safe, single-write receipt for one contour draw cycle. */
+class ContourDrawReceipt {
+  private val latestCompleteDraw = AtomicReference<ContourDrawReceiptRecord?>(null)
+
+  fun recordDrawFrame(
+    contourIdentity: String,
+    frameTimestampNs: Long,
+    displayRect: ImageCoordinateMapper.DisplayPhotoRect,
+  ): Boolean {
+    if (contourIdentity.isBlank() || frameTimestampNs <= 0L ||
+      displayRect.width <= 1f || displayRect.height <= 1f
+    ) return false
+    while (true) {
+      val previous = latestCompleteDraw.get()
+      if (previous != null && previous.contourIdentity != contourIdentity) return false
+      if (previous != null && frameTimestampNs <= previous.frameTimestampNs) return false
+      if (latestCompleteDraw.compareAndSet(
+          previous,
+          ContourDrawReceiptRecord(contourIdentity, frameTimestampNs, displayRect),
+        )
+      ) return true
+    }
+  }
+
+  fun read(contourIdentity: String): ContourDrawReceiptRecord? =
+    latestCompleteDraw.get()?.takeIf { it.contourIdentity == contourIdentity }
+}
+
 private fun smoothstep(edge0: Float, edge1: Float, x: Float): Float {
   if (edge1 <= edge0) return if (x >= edge1) 1f else 0f
   val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0f, 1f)
@@ -64,6 +100,9 @@ fun FishContourGlowCanvas(
   contourData: ContourData,
   elapsedMs: Float,
   displayRect: ImageCoordinateMapper.DisplayPhotoRect,
+  contourIdentity: String,
+  frameTimestampNs: Long,
+  drawReceipt: ContourDrawReceipt,
   config: FrozenContourConfig = FrozenContourConfig(),
   modifier: Modifier = Modifier,
 ) {
@@ -243,6 +282,11 @@ fun FishContourGlowCanvas(
     if (fadeFactor <= 0f) 0f
     else min(0.22f, 0.12f * glowMultiplier * (1f + 0.25f * confirmationFactor) * fadeFactor)
 
+  val trustedClosedContour = contourData.traceClosed &&
+    contourData.terminationReason == BoundaryTerminationReason.RETURNED_TO_START &&
+    contourData.rawPointCount > 0 &&
+    contourData.totalLength > 0f
+
   Canvas(modifier = modifier) {
     if (growthProgress <= 0f || displayRect.width <= 1f || displayRect.height <= 1f) return@Canvas
 
@@ -318,6 +362,17 @@ fun FishContourGlowCanvas(
         }
         resources.wavePaint.alpha = (waveAlpha * 255f).toInt().coerceIn(0, 255)
         nc.drawPath(resources.wavePath, resources.wavePaint)
+      }
+
+      if (
+        growthProgress >= 1f &&
+        trustedClosedContour &&
+        resources.pathLength > 0f &&
+        displayRect.width > 1f &&
+        displayRect.height > 1f
+      ) {
+        // frameTimestampNs comes from the Choreographer-backed withFrameNanos clock.
+        drawReceipt.recordDrawFrame(contourIdentity, frameTimestampNs, displayRect)
       }
     }
   }

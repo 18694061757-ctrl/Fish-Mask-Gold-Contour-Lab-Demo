@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "model_id": "MODEL_CROP_M1_v0.2",
+  "dataset_id": "DS_M1_v1.1",
+  "release_tag": "mobile-model-v0.2",
+  "release_id": 379310749,
+  "sha256": "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18",
+  "bytes": 6244908,
+  "metadata_sha256": "ff8e2d9bb1330486f7f2c38252df1f7114d4486e37155c52f7f587f4605f2a4f",
+  "class_map_sha256": "5f88d39dc7d61b2bc4a9c13b7279a0ad1fff726dc6cf22363d2be17bc3ef40db",
+  "tensor_contract_sha256": "9da0cc2cc943a181fa66689bb6ecf092e9e68ab3dd72a41a3baf4d3fa446bca8",
+  "class_count": 15,
+  "class_order": [
+    "bighead_carp",
+    "black_carp",
+    "blunt_snout_bream",
+    "chinese_catfish",
+    "common_carp",
+    "crucian_carp",
+    "grass_carp",
+    "largemouth_bass",
+    "mandarin_fish",
+    "sharpbelly",
+    "silver_carp",
+    "snakehead",
+    "tilapia",
+    "topmouth_culter",
+    "yellow_catfish"
+  ],
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "output_shape": [
+    1,
+    15
+  ],
+  "input_dtype": "<class 'numpy.float32'>",
+  "output_dtype": "<class 'numpy.float32'>",
+  "release_assets": [
+    {
+      "name": "fish_classifier_v0_2.tflite",
+      "filename": "fish_classifier_v0_2.tflite",
+      "release_id": 379310749,
+      "bytes": 6244908,
+      "sha256": "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18"
+    },
+    {
+      "name": "fish_classifier_v0_2.metadata.json",
+      "filename": "fish_classifier_v0_2.metadata.json",
+      "release_id": 379310749,
+      "bytes": 880,
+      "sha256": "ff8e2d9bb1330486f7f2c38252df1f7114d4486e37155c52f7f587f4605f2a4f"
+    },
+    {
+      "name": "class_map.json",
+      "filename": "class_map.json",
+      "release_id": 379310749,
+      "bytes": 2594,
+      "sha256": "5f88d39dc7d61b2bc4a9c13b7279a0ad1fff726dc6cf22363d2be17bc3ef40db"
+    },
+    {
+      "name": "tensor_contract.json",
+      "filename": "tensor_contract.json",
+      "release_id": 379310749,
+      "bytes": 357,
+      "sha256": "9da0cc2cc943a181fa66689bb6ecf092e9e68ab3dd72a41a3baf4d3fa446bca8"
+    }
+  ]
+}

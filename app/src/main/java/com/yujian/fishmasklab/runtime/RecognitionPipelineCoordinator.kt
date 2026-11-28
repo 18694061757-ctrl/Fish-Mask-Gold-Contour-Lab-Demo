@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
@@ -37,8 +36,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 
 sealed class PipelineProgressEvent {
   data class StateChanged(
@@ -84,8 +81,6 @@ class RecognitionPipelineCoordinator(
   private val performanceSessionStartNs = ConcurrentHashMap<Long, Long>()
   private val animationStartNsByTask = ConcurrentHashMap<Long, Long>()
   private val taskLock = Any()
-  private val modelLoadMutex = Mutex()
-  private val modelInitializationLock = Any()
   private val warmupLock = Any()
   private val shutdownStarted = AtomicBoolean(false)
   private val nativeClosed = AtomicBoolean(false)
@@ -93,10 +88,6 @@ class RecognitionPipelineCoordinator(
 
   @Volatile
   private var warmupJob: Job? = null
-
-  /** Shared independently from the cancellable dummy warmup so a photo pick never restarts Session creation. */
-  @Volatile
-  private var modelInitializationJob: Deferred<ModelAssetAuditReport>? = null
 
   @Volatile
   private var shutdownCompleteFlag: Boolean = false
@@ -191,53 +182,55 @@ class RecognitionPipelineCoordinator(
     }
   }
 
-  private suspend fun ensureModelsLoaded(): ModelAssetAuditReport {
-    val initialization = synchronized(modelInitializationLock) {
-      modelInitializationJob?.takeUnless { it.isCancelled }
-        ?: scope.async { initializeModelsOnce() }.also { modelInitializationJob = it }
-    }
-    return try {
-      val report = initialization.await()
-      if (!report.isYoloxReady || !report.isSlimSamReady ||
-        !yoloxDetector.isReady() || !slimSamSegmenter.isReady()
-      ) {
-        synchronized(modelInitializationLock) {
-          if (modelInitializationJob === initialization) modelInitializationJob = null
-        }
-      }
-      report
-    } catch (t: Throwable) {
-      synchronized(modelInitializationLock) {
-        if (modelInitializationJob === initialization && initialization.isCancelled) {
-          modelInitializationJob = null
-        }
-      }
-      throw t
-    }
-  }
-
-  private suspend fun initializeModelsOnce(): ModelAssetAuditReport = modelLoadMutex.withLock {
-    val audit = slimSamSegmenter.auditAssets(performanceRecorder)
-    _auditReport.value = audit
+  private suspend fun ensureModelsLoaded(): ModelAssetAuditReport = coroutineScope {
     val environmentBefore = DeviceEnvironmentInfo.capture()
     val memoryGatePassed = slimSamSegmenter.canInitializeSessionsInParallel()
-    val parallelInitialization = audit.isSlimSamReady && audit.isYoloxReady &&
-      memoryGatePassed
     val stageStartNs = SystemClock.elapsedRealtimeNanos()
     val initStartSample = performanceRecorder?.captureResourceSample("model_session_init_start", 0L, 0L)
 
-    if (parallelInitialization) {
-      coroutineScope {
-        val samLoad = async { slimSamSegmenter.ensureLoaded(audit, performanceRecorder) }
-        val yoloxLoad = async { yoloxDetector.ensureLoaded(audit, performanceRecorder) }
-        samLoad.await()
-        yoloxLoad.await()
+    // Start YOLOX asset verification and session creation without waiting for the combined
+    // SlimSAM asset audit. The audit still runs once and is published for diagnostics.
+    val auditJob = async { slimSamSegmenter.auditAssets(performanceRecorder) }
+    val yoloxLoadJob = async {
+      runCatching { yoloxDetector.ensureLoaded(recorder = performanceRecorder) }
+        .getOrDefault(false)
+    }
+    val audit = auditJob.await()
+    _auditReport.value = audit
+
+    val samLoadJob = if (memoryGatePassed && audit.isSlimSamReady) {
+      async {
+        runCatching { slimSamSegmenter.ensureLoaded(audit, performanceRecorder) }
+          .getOrNull()
       }
     } else {
-      slimSamSegmenter.ensureLoaded(audit, performanceRecorder)
-      yoloxDetector.ensureLoaded(audit, performanceRecorder)
+      null
     }
 
+    val yoloxReady = yoloxLoadJob.await()
+    val samReady = if (samLoadJob != null) {
+      samLoadJob.await()?.let { slimSamSegmenter.isReady() } ?: false
+    } else if (audit.isSlimSamReady) {
+      runCatching { slimSamSegmenter.ensureLoaded(audit, performanceRecorder) }
+        .isSuccess && slimSamSegmenter.isReady()
+    } else {
+      false
+    }
+
+    if (!yoloxReady) {
+      performanceRecorder?.updateModuleState(
+        "YOLOX",
+        RuntimeModuleState.ERROR,
+        yoloxDetector.lastError ?: "YOLOX_SESSION_NOT_READY",
+      )
+    }
+    if (!samReady) {
+      performanceRecorder?.updateModuleState(
+        "ENCODER",
+        RuntimeModuleState.ERROR,
+        slimSamSegmenter.lastError ?: "SLIMSAM_SESSION_NOT_READY",
+      )
+    }
     val stageEndNs = SystemClock.elapsedRealtimeNanos().coerceAtLeast(stageStartNs)
     val initEndSample = performanceRecorder?.captureResourceSample("model_session_init_end", 0L, 0L)
     performanceRecorder?.recordWarmupStageDuration(
@@ -245,8 +238,8 @@ class RecognitionPipelineCoordinator(
       stageStartNs,
       stageEndNs,
       metrics = mapOf(
-        "mode" to if (parallelInitialization) "PARALLEL" else "SEQUENTIAL",
-        "parallelInitEligible" to parallelInitialization,
+        "mode" to if (memoryGatePassed) "PARALLEL" else "YOLOX_FIRST",
+        "parallelInitEligible" to memoryGatePassed,
         "memoryGatePassed" to memoryGatePassed,
         "parallelInitMinimumAvailableMemoryBytes" to SlimSamSegmenter.MIN_PARALLEL_INIT_AVAILABLE_BYTES,
         "slimSamEncoderDecoderMode" to "SEQUENTIAL",
@@ -254,10 +247,48 @@ class RecognitionPipelineCoordinator(
         "availableMemoryBeforeKb" to (initStartSample?.availableMemoryKb ?: environmentBefore.availableMemoryKb),
         "pssBeforeKb" to (initStartSample?.pssTotalKb ?: environmentBefore.pssTotalKb),
         "pssAfterKb" to (initEndSample?.pssTotalKb ?: DeviceEnvironmentInfo.capture().pssTotalKb),
+        "yoloxReady" to yoloxReady,
+        "slimSamReady" to samReady,
       ),
     )
     audit
   }
+
+  private suspend fun ensureYoloxReady(): Boolean {
+    if (yoloxDetector.isReady()) return true
+    return yoloxDetector.ensureLoaded(
+      cachedAuditReport = _auditReport.value,
+      recorder = performanceRecorder,
+    )
+  }
+
+  private suspend fun ensureSlimSamReady(): Boolean {
+    if (slimSamSegmenter.isReady()) return true
+    val audit = slimSamSegmenter.auditAssets(performanceRecorder)
+    _auditReport.value = audit
+    if (!audit.isSlimSamReady) return false
+    runCatching { slimSamSegmenter.ensureLoaded(audit, performanceRecorder) }
+      .onFailure { Log.e("RecognitionPipelineCoordinator", "SlimSAM initialization failed", it) }
+    return slimSamSegmenter.isReady()
+  }
+
+  fun recordClassifierStageSpan(
+    taskId: Long,
+    stageName: String,
+    startNs: Long,
+    endNs: Long,
+    status: StageOutcome = StageOutcome.SUCCESS,
+    errorCode: String? = null,
+    metrics: Map<String, Any> = emptyMap(),
+  ): Boolean = performanceRecorder?.recordStageSpan(
+    sessionId = performanceSessions[taskId],
+    stageName = stageName,
+    startNs = startNs,
+    endNs = endNs,
+    status = status,
+    errorCode = errorCode,
+    metrics = metrics,
+  ) ?: false
 
   private fun allModulesInferenceReady(): Boolean =
     yoloxDetector.runtimeModuleState == RuntimeModuleState.INFERENCE_READY &&
@@ -337,6 +368,7 @@ class RecognitionPipelineCoordinator(
     existingDetection: FishDetection? = null,
     photoPickStartNs: Long = SystemClock.elapsedRealtimeNanos(),
     photoLoadStageSpans: List<RuntimeStageSpan> = emptyList(),
+    onDetectionReady: ((taskId: Long, photoGenerationId: Long, detection: FishDetection) -> Unit)? = null,
   ): Long {
     if (shutdownStarted.get()) {
       return -1L
@@ -348,15 +380,12 @@ class RecognitionPipelineCoordinator(
       val taskId = taskIdCounter.incrementAndGet()
       val prevJob = activeJob
       prevJob?.cancel()
-      val pendingWarmup = warmupJob
       val moduleStatesAtPick = performanceRecorder?.captureModuleStates().orEmpty()
       val loadStatesAtPick = performanceRecorder?.captureWarmupPickState()
         ?: (ModelLoadLifecycleState.NOT_STARTED to ModelLoadLifecycleState.NOT_STARTED)
       val warmupRecordAtPick = performanceRecorder?.currentWarmupRecord()
-      pendingWarmup?.cancel()
 
       val newJob = scope.launch {
-        runCatching { pendingWarmup?.cancelAndJoin() }
         try {
           runCatching { prevJob?.cancelAndJoin() }
           ensureActive()
@@ -376,6 +405,7 @@ class RecognitionPipelineCoordinator(
             modelVersions = mapOf(
               "YOLOX" to ModelAssetAudit.YOLOX_EXPECTED_SHA256,
               "SlimSAM" to ModelAssetAudit.SLIMSAM_REVISION,
+              "Classifier" to FishClassifierAssetAudit.MODEL_SHA256,
             ),
           )
           if (performanceSessionId != null) {
@@ -407,10 +437,10 @@ class RecognitionPipelineCoordinator(
           emitIfCurrent(taskId, photoGenerationId, PipelineState.PHOTO_SELECTED)
           ensureActive()
 
-        // Step 1: Ensure models are loaded, verified, and contract-checked
+        // Step 1: Ensure only YOLOX is ready; SlimSAM and TFLite are independent.
         emitIfCurrent(taskId, photoGenerationId, PipelineState.MODEL_LOADING)
         val modelWaitStartNs = SystemClock.elapsedRealtimeNanos()
-        val report = withTimeout(MODEL_WAIT_TIMEOUT_MS) { ensureModelsLoaded() }
+        val yoloxReady = withTimeout(MODEL_WAIT_TIMEOUT_MS) { ensureYoloxReady() }
         val modelWaitEndNs = SystemClock.elapsedRealtimeNanos().coerceAtLeast(modelWaitStartNs)
         performanceRecorder?.recordStageSpan(
           performanceSessionId,
@@ -420,6 +450,7 @@ class RecognitionPipelineCoordinator(
           metrics = mapOf(
             "yoloxSessionReady" to yoloxDetector.isReady(),
             "slimSamSessionsReady" to slimSamSegmenter.isReady(),
+            "waitTarget" to "YOLOX_ONLY",
           ),
         )
         attachWarmupPickSnapshot(
@@ -434,26 +465,15 @@ class RecognitionPipelineCoordinator(
         )
         ensureActive()
 
-        if (!report.isYoloxReady) {
+        if (!yoloxReady || !yoloxDetector.isReady()) {
           emitError(
             taskId = taskId,
             photoGenerationId = photoGenerationId,
             reason = RecognitionErrorReason.MODEL_INIT_FAILED,
-            detail = "YOLOX local ONNX asset missing or checksum mismatch: ${ModelAssetAudit.YOLOX_ASSET_PATH}",
+            detail = yoloxDetector.lastError
+              ?: "YOLOX local ONNX asset missing or checksum mismatch: ${ModelAssetAudit.YOLOX_ASSET_PATH}",
           )
           performanceRecorder?.captureResourceSample("models_ready_after_photo_pick", taskId, photoGenerationId)
-          return@launch
-        }
-
-        if (!report.isSlimSamReady || !slimSamSegmenter.isReady()) {
-          val detail = slimSamSegmenter.lastError
-            ?: "SlimSAM Q8 status is ${slimSamSegmenter.modelState} (${slimSamSegmenter.lastErrorCode})"
-          emitError(
-            taskId = taskId,
-            photoGenerationId = photoGenerationId,
-            reason = RecognitionErrorReason.MODEL_INIT_FAILED,
-            detail = detail,
-          )
           return@launch
         }
 
@@ -538,6 +558,36 @@ class RecognitionPipelineCoordinator(
             reason = RecognitionErrorReason.NO_CLEAR_FISH,
             detail = "YOLOX-Nano found no fish candidate above threshold 0.20",
             telemetry = RuntimeTelemetry.capture(taskId, detectorDurationMs = detectorDurationMs),
+          )
+          return@launch
+        }
+
+        val detectionReadyNs = SystemClock.elapsedRealtimeNanos()
+        performanceRecorder?.recordStageSpan(
+          performanceSessionId,
+          "classifier_detection_ready",
+          detectionReadyNs,
+          detectionReadyNs,
+          metrics = mapOf(
+            "photoGenerationId" to photoGenerationId,
+            "bbox" to listOf(detection.box.x1, detection.box.y1, detection.box.x2, detection.box.y2),
+            "classifierCallback" to (onDetectionReady != null),
+          ),
+        )
+        // This callback must only schedule independent background work. It is deliberately
+        // invoked before any SlimSAM preprocessing or Encoder operation.
+        runCatching { onDetectionReady?.invoke(taskId, photoGenerationId, detection) }
+          .onFailure { Log.e("RecognitionPipelineCoordinator", "Detection Ready callback failed", it) }
+
+        if (!ensureSlimSamReady()) {
+          val detail = slimSamSegmenter.lastError
+            ?: "SlimSAM Q8 status is ${slimSamSegmenter.modelState} (${slimSamSegmenter.lastErrorCode})"
+          emitError(
+            taskId = taskId,
+            photoGenerationId = photoGenerationId,
+            reason = RecognitionErrorReason.MODEL_INIT_FAILED,
+            detection = detection,
+            detail = detail,
           )
           return@launch
         }

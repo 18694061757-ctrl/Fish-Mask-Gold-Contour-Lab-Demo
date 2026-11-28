@@ -107,6 +107,7 @@ android {
       }
     }
   }
+  sourceSets["androidTest"].assets.srcDir("src/test/resources")
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
@@ -198,6 +199,7 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.onnxruntime.android)
+  implementation(libs.tensorflow.lite)
   // implementation(libs.logging.interceptor)
   // implementation(libs.moshi.kotlin)
   // implementation(libs.okhttp)

@@ -101,6 +101,9 @@ import com.yujian.fishmasklab.domain.ImageCoordinateMapper
 import com.yujian.fishmasklab.domain.PipelineState
 import com.yujian.fishmasklab.domain.RecognitionErrorReason
 import com.yujian.fishmasklab.runtime.RuntimeDiagnosticsStore
+import com.yujian.fishmasklab.runtime.FishClassificationStatus
+import com.yujian.fishmasklab.runtime.FishSpeciesRevealPolicy
+import com.yujian.fishmasklab.renderer.ContourDrawReceipt
 import com.yujian.fishmasklab.renderer.FishContourGlowCanvas
 import com.yujian.fishmasklab.renderer.WaterOverlayEffect02Canvas
 import com.yujian.fishmasklab.renderer.rememberAnimationTimelineState
@@ -237,6 +240,8 @@ fun FishMaskHomeScreen(
               onTapViewport = viewModel::onTapViewport,
               onTimelineInitialCompleted = viewModel::onTimelineInitialWindowCompleted,
               onFpsSampled = viewModel::onFpsSampled,
+              onContourFullyDrawn = viewModel::onContourFullyDrawn,
+              onContourStable = viewModel::onContourStable,
             )
           }
         }
@@ -494,17 +499,11 @@ private fun PhotoStageSection(
   onTapViewport: (Float, Float, Float, Float) -> Unit,
   onTimelineInitialCompleted: () -> Unit,
   onFpsSampled: (Float) -> Unit,
+  onContourFullyDrawn: (String, String, Long) -> Unit,
+  onContourStable: (String, Long, Long) -> Unit,
 ) {
   val bitmap: Bitmap? = uiState.displayBitmap
   val mapper: ImageCoordinateMapper? = uiState.coordinateMapper
-
-  val timeline = rememberAnimationTimelineState(
-    isActive = uiState.isResultVisible && uiState.contourData != null,
-    replayToken = uiState.replayToken,
-    totalWindowMs = uiState.contourConfig.totalTimelineMs,
-    onInitialWindowCompleted = onTimelineInitialCompleted,
-    onFpsSampled = onFpsSampled,
-  )
 
   BoxWithConstraints(
     modifier = Modifier
@@ -519,6 +518,30 @@ private fun PhotoStageSection(
     val displayRect = remember(mapper, viewportWidthPx, viewportHeightPx) {
       mapper?.computeDisplayRect(viewportWidthPx, viewportHeightPx)
     }
+    val contourIdentity = uiState.contourIdentity.takeIf { uiState.contourData != null }
+    val drawIdentity = remember(contourIdentity, uiState.replayToken, displayRect) {
+      if (contourIdentity == null || displayRect == null) null else listOf(
+        contourIdentity,
+        uiState.replayToken,
+        displayRect.left,
+        displayRect.top,
+        displayRect.right,
+        displayRect.bottom,
+      ).joinToString(":")
+    }
+    val drawReceipt = remember(drawIdentity) { ContourDrawReceipt() }
+    val timeline = rememberAnimationTimelineState(
+      isActive = uiState.isResultVisible && uiState.contourData != null,
+      replayToken = uiState.replayToken,
+      totalWindowMs = uiState.contourConfig.totalTimelineMs,
+      contourIdentity = contourIdentity,
+      drawIdentity = drawIdentity,
+      drawReceipt = drawReceipt,
+      onInitialWindowCompleted = onTimelineInitialCompleted,
+      onFpsSampled = onFpsSampled,
+      onContourFullyDrawn = onContourFullyDrawn,
+      onContourStable = onContourStable,
+    )
 
     Box(
       modifier = Modifier
@@ -555,6 +578,9 @@ private fun PhotoStageSection(
           contourData = uiState.contourData,
           elapsedMs = timeline.elapsedMs,
           displayRect = displayRect,
+          contourIdentity = drawIdentity ?: "",
+          frameTimestampNs = timeline.frameTimestampNanos,
+          drawReceipt = drawReceipt,
           config = uiState.contourConfig,
           modifier = Modifier.fillMaxSize(),
         )
@@ -695,12 +721,16 @@ private fun BottomActionArea(
   onRetrySelect: () -> Unit,
   onBackHome: () -> Unit,
 ) {
-  Box(
+  Column(
     modifier = Modifier
       .fillMaxWidth()
       .widthIn(max = 560.dp)
       .padding(horizontal = 24.dp, vertical = 16.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
   ) {
+    if (uiState.photoGenerationId > 0L) {
+      FishSpeciesReveal(uiState)
+    }
     when {
       uiState.pipelineState == PipelineState.EMPTY -> {
         Column(
@@ -792,6 +822,54 @@ private fun BottomActionArea(
               .testTag("btn_retry_pick"),
           )
         }
+      }
+    }
+  }
+}
+
+@Composable
+private fun FishSpeciesReveal(uiState: FishMaskUiState) {
+  val revealAllowed = FishSpeciesRevealPolicy.canReveal(
+    uiState.classifierStatus,
+    contourStable = uiState.contourIdentity != null &&
+      uiState.contourStableRevealKey == uiState.contourIdentity,
+  )
+  val label = when {
+    !revealAllowed -> ""
+    uiState.classifierStatus == FishClassificationStatus.WAITING_MODEL ||
+      uiState.classifierStatus == FishClassificationStatus.CLASSIFYING -> "正在识别鱼种…"
+    uiState.classifierStatus == FishClassificationStatus.SUCCESS ->
+      uiState.classifierResult?.top1?.displayNameZh.orEmpty()
+    uiState.classifierStatus == FishClassificationStatus.CONFIRM ->
+      uiState.classifierResult?.top1?.displayNameZh?.let { "疑似$it" } ?: "请确认鱼种"
+    uiState.classifierStatus == FishClassificationStatus.UNKNOWN -> "暂未识别出具体鱼种"
+    uiState.classifierStatus == FishClassificationStatus.ERROR -> "鱼种识别暂不可用"
+    else -> ""
+  }
+  Surface(
+    modifier = Modifier
+      .fillMaxWidth()
+      .height(48.dp)
+      .testTag("fish_species_reveal"),
+    color = Color.Transparent,
+  ) {
+    Box(contentAlignment = Alignment.Center) {
+      if (label.isNotEmpty()) {
+        Text(
+          text = label,
+          modifier = Modifier.testTag(
+            if (uiState.classifierStatus in setOf(
+                FishClassificationStatus.SUCCESS,
+                FishClassificationStatus.CONFIRM,
+              )
+            ) "fish_species_name" else "fish_species_status",
+          ),
+          color = ChampagneGoldBright,
+          fontSize = 24.sp,
+          fontWeight = FontWeight.SemiBold,
+          textAlign = TextAlign.Center,
+          maxLines = 1,
+        )
       }
     }
   }

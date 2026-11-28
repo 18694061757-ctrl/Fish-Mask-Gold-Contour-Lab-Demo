@@ -416,6 +416,7 @@ class RuntimeDiagnosticsStore(
     currentWarmup: GlobalWarmupRecord? = null,
     auditReport: ModelAssetAuditReport? = null,
     resourceSamples: List<RuntimeResourceSample> = emptyList(),
+    extraEntries: Map<String, ByteArray> = emptyMap(),
   ): DiagnosticZipExportResult = withContext(Dispatchers.IO) {
     flushPendingWrites()
     val warmup: GlobalWarmupRecord?
@@ -445,6 +446,16 @@ class RuntimeDiagnosticsStore(
       "device_info.json" to bundle.deviceInfoJson.toByteArray(Charsets.UTF_8),
       "model_manifest.json" to bundle.modelManifestJson.toByteArray(Charsets.UTF_8),
     )
+    for ((name, bytes) in extraEntries) {
+      require(name.matches(Regex("[A-Za-z0-9_.-]+")) && !name.startsWith(".")) {
+        "Diagnostic ZIP entry name must be a safe flat filename: $name"
+      }
+      require(name !in entries && name != "SHA256SUMS" && name != "SHA256SUMS.txt") {
+        "Diagnostic ZIP entry conflicts with a reserved filename: $name"
+      }
+      require(bytes.isNotEmpty()) { "Diagnostic ZIP entry must not be empty: $name" }
+      entries[name] = bytes.copyOf()
+    }
 
     val startupStages = warmup?.stages.orEmpty()
     val recognitionStages = sessions.flatMap { session -> session.stages.map { session to it } }

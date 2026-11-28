@@ -9,10 +9,20 @@ on:
 
 jobs:
   android-build-and-test:
+    needs: api36-classifier-regression
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Download API36 classifier regression evidence
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: fish-classifier-api36-${{ github.sha }}
+          path: app/build/api36-instrumentation
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -35,6 +45,36 @@ jobs:
           echo "98257b953b0e9f8aa673572fe4a9749a730ed8a2c014a42b7c492a0e3592c9a1  app/src/main/assets/models/fish_detector_yolox_nano_v0_1.onnx" | sha256sum -c -
           echo "cce23c7b2e5d4f330932738fb67ba518e04b0d99ccdd1cccd22a7da4e01f2971  app/src/main/assets/models/slimsam/onnx/vision_encoder_quantized.onnx" | sha256sum -c -
           echo "cb90b279f549d2cab7fd6e20c38522438c65d84bdcca3d2a764cff7d857fdce2  app/src/main/assets/models/slimsam/onnx/prompt_encoder_mask_decoder_quantized.onnx" | sha256sum -c -
+
+      - name: Verify Official Classifier Release Assets
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("app/src/main/assets/models")
+          expected = {
+              "fish_classifier_v0_2.tflite": (6244908, "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18"),
+              "fish_classifier_v0_2.metadata.json": (880, "ff8e2d9bb1330486f7f2c38252df1f7114d4486e37155c52f7f587f4605f2a4f"),
+              "class_map.json": (2594, "5f88d39dc7d61b2bc4a9c13b7279a0ad1fff726dc6cf22363d2be17bc3ef40db"),
+              "tensor_contract.json": (357, "9da0cc2cc943a181fa66689bb6ecf092e9e68ab3dd72a41a3baf4d3fa446bca8"),
+              "export_report.json": (825, "24c21259378254eef267feed01e94fb5f8d2506b9a48fafa928b2433e21476a0"),
+              "metrics.json": (14249, "0fe91fa3a3d2fd3a666e5f85b377978ed38d58e172b890fdadbb3f7e2a5fa6b4"),
+              "parity_report.json": (1996, "860046fa4f0e4fa9a4592141c2e009c12cb293b9c8dc227624921feda6b0bf7f"),
+              "preprocess_comparison.json": (929, "119f5ba138f94dc77f93a8e9832c0dbb9182ce401b8ccf7d49d3d41383eb0eb5"),
+          }
+          for name, (size, digest) in expected.items():
+              content = (root / name).read_bytes()
+              actual = hashlib.sha256(content).hexdigest()
+              assert len(content) == size, f"{name} size={len(content)} expected={size}"
+              assert actual == digest, f"{name} sha256={actual} expected={digest}"
+          snapshot = json.loads((root / "model_release_contract.json").read_text())
+          assert snapshot["release_id"] == 379310749
+          assert snapshot["sha256"] == expected["fish_classifier_v0_2.tflite"][1]
+          assert {item["name"] for item in snapshot["release_assets"]} == {
+              "fish_classifier_v0_2.tflite", "fish_classifier_v0_2.metadata.json",
+              "class_map.json", "tensor_contract.json"
+          }
+          print("PASS: all eight official classifier assets and release snapshot")
+          PY
 
       - name: Generate Temporary Debug Keystore (Gitignored)
         run: |
@@ -116,6 +156,12 @@ jobs:
           unzip -p "$APK_PATH" "assets/models/fish_detector_yolox_nano_v0_1.onnx" | sha256sum | grep -q "98257b953b0e9f8aa673572fe4a9749a730ed8a2c014a42b7c492a0e3592c9a1"
           unzip -p "$APK_PATH" "assets/models/slimsam/onnx/vision_encoder_quantized.onnx" | sha256sum | grep -q "cce23c7b2e5d4f330932738fb67ba518e04b0d99ccdd1cccd22a7da4e01f2971"
           unzip -p "$APK_PATH" "assets/models/slimsam/onnx/prompt_encoder_mask_decoder_quantized.onnx" | sha256sum | grep -q "cb90b279f549d2cab7fd6e20c38522438c65d84bdcca3d2a764cff7d857fdce2"
+          unzip -l "$APK_PATH" | grep -q "assets/models/fish_classifier_v0_2.tflite"
+          unzip -p "$APK_PATH" "assets/models/fish_classifier_v0_2.tflite" | sha256sum | grep -q "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18"
+          unzip -p "$APK_PATH" "assets/models/fish_classifier_v0_2.metadata.json" | sha256sum | grep -q "ff8e2d9bb1330486f7f2c38252df1f7114d4486e37155c52f7f587f4605f2a4f"
+          unzip -p "$APK_PATH" "assets/models/class_map.json" | sha256sum | grep -q "5f88d39dc7d61b2bc4a9c13b7279a0ad1fff726dc6cf22363d2be17bc3ef40db"
+          unzip -p "$APK_PATH" "assets/models/tensor_contract.json" | sha256sum | grep -q "9da0cc2cc943a181fa66689bb6ecf092e9e68ab3dd72a41a3baf4d3fa446bca8"
+          unzip -p "$APK_PATH" "assets/models/model_release_contract.json" | python3 -c 'import json,sys; x=json.load(sys.stdin); assert x["release_id"] == 379310749 and x["sha256"] == "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18"'
           unzip -l "$APK_PATH" | grep -q "lib/arm64-v8a/libonnxruntime.so"
           unzip -l "$APK_PATH" | grep -q "lib/arm64-v8a/libonnxruntime4j_jni.so"
           sha256sum "$APK_PATH" | tee app/build/ci-verify/apk-sha256.txt
@@ -126,6 +172,7 @@ jobs:
             bash scripts/package_evidence.sh
 
       - name: Upload Debug APK & Build Metadata
+        if: always() && hashFiles('app/build/outputs/apk/debug/app-debug.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: fish-mask-android-debug-${{ github.sha }}
@@ -138,6 +185,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload P0-V2.2 Evidence ZIP
+        if: always() && hashFiles('FISH_MASK_ANDROID_P0_V2_2_EVIDENCE.zip') != ''
         uses: actions/upload-artifact@v4
         with:
           name: fish-mask-evidence-${{ github.sha }}
@@ -168,5 +216,75 @@ jobs:
           if-no-files-found: warn
 
       - name: Clean Temporary Keystore
+        if: always()
+        run: rm -f debug.keystore
+
+  api36-classifier-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact Main commit
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate Temporary Debug Keystore
+        run: |
+          chmod +x gradlew
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Run real classifier regression on API 36 emulator
+        id: api36
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            set +e
+            ./gradlew :app:connectedDebugAndroidTest \
+              -Pandroid.testInstrumentationRunnerArguments.class=com.yujian.fishmasklab.runtime.FishClassifierFourPhotoInstrumentationTest
+            test_status=$?
+            mkdir -p app/build/api36-instrumentation
+            adb exec-out run-as com.yujian.fishmasklab cat files/fish_classifier_regression/four_photo_results.json \
+              > app/build/api36-instrumentation/four_photo_results.json 2>/dev/null
+            adb logcat -d -s FishClassifierFourPhoto:I FishClassifierTrace:I \
+              > app/build/api36-instrumentation/classifier-logcat.txt 2>/dev/null || true
+            if [ ! -s app/build/api36-instrumentation/four_photo_results.json ]; then
+              printf '{"status":"NO_REPORT","testExitCode":%s}\n' "$test_status" \
+                > app/build/api36-instrumentation/four_photo_results.json
+            fi
+            exit "$test_status"
+
+      - name: Upload API36 instrumentation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fish-classifier-api36-${{ github.sha }}
+          path: |
+            app/build/api36-instrumentation/four_photo_results.json
+            app/build/api36-instrumentation/classifier-logcat.txt
+            app/build/outputs/androidTest-results/connected/**/*.xml
+            app/build/reports/androidTests/connected/**
+          if-no-files-found: warn
+
+      - name: Clean Temporary Debug Keystore
         if: always()
         run: rm -f debug.keystore

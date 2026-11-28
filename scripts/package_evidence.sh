@@ -9,6 +9,7 @@ JUNIT_SRC="${JUNIT_SRC:-$ROOT_DIR/app/build/test-results/testDebugUnitTest}"
 APK_PATH="${APK_PATH:-$ROOT_DIR/app/build/outputs/apk/debug/app-debug.apk}"
 VERIFY_DIR="${VERIFY_DIR:-$ROOT_DIR/app/build/ci-verify}"
 WEB_REFERENCE_SRC="${WEB_REFERENCE_SRC:-$ROOT_DIR/app/build/ci-web-parity/out}"
+API36_RESULTS_ROOT="${API36_RESULTS_ROOT:-$ROOT_DIR/app/build/api36-instrumentation}"
 OUT_ZIP="${OUT_ZIP:-$ROOT_DIR/FISH_MASK_ANDROID_P0_V2_2_EVIDENCE.zip}"
 
 VERIFIED_SOURCE_HEAD="${VERIFIED_SOURCE_HEAD:-$(git rev-parse HEAD 2>/dev/null || echo 'UNCOMMITTED_WORKSPACE')}"
@@ -102,6 +103,39 @@ PYEOF
 test -f "$STAGING_DIR/lifecycle/native_resource_lifecycle.log" || { echo "Missing lifecycle log" >&2; exit 1; }
 test -f "$STAGING_DIR/lifecycle/shutdown_test_results.json" || { echo "Missing shutdown_test_results.json" >&2; exit 1; }
 
+# Classifier API36 instrumentation runs in a sibling CI job. Preserve its exact
+# report when available, and encode a non-PASS state when that environment did
+# not produce a result; never infer device success from source or compilation.
+mkdir -p "$STAGING_DIR/tests/classifier"
+API36_RESULT_FILE="$(find "$API36_RESULTS_ROOT" -type f -name four_photo_results.json -print -quit 2>/dev/null || true)"
+if [ -n "$API36_RESULT_FILE" ] && [ -s "$API36_RESULT_FILE" ]; then
+  cp "$API36_RESULT_FILE" "$STAGING_DIR/tests/classifier/four_photo_results.json"
+else
+  printf '{"status":"NOT_CAPTURED","reason":"API36 instrumentation report was not available to the evidence packaging job"}\n' \
+    > "$STAGING_DIR/tests/classifier/four_photo_results.json"
+fi
+python3 - "$STAGING_DIR/tests/classifier/four_photo_results.json" "$STAGING_DIR/tests/classifier/status.json" <<'PYEOF'
+import json, sys
+
+with open(sys.argv[1], encoding="utf-8") as f:
+    report = json.load(f)
+results = report.get("results", [])
+ok = (report.get("expectedFixtureCount") == 4 and
+      report.get("detectedCount") == 4 and
+      report.get("classifiedCount") == 4 and
+      len(results) == 4 and
+      all(item.get("status") in {"SUCCESS", "CONFIRM", "UNKNOWN"} for item in results))
+status = {
+    "status": "PASS" if ok else report.get("status", "FAIL"),
+    "fourPhotoRealYoloxAndTflite": "PASS" if ok else "FAIL_OR_NOT_CAPTURED",
+    "expectedFixtureCount": 4,
+    "detectedCount": report.get("detectedCount", 0),
+    "classifiedCount": report.get("classifiedCount", 0),
+}
+with open(sys.argv[2], "w", encoding="utf-8") as f:
+    json.dump(status, f, indent=2)
+PYEOF
+
 # 2. Copy JUnit XML reports and generate tests/test-summary.json
 mkdir -p "$STAGING_DIR/tests"
 cp "$JUNIT_SRC"/*.xml "$STAGING_DIR/tests/"
@@ -166,7 +200,12 @@ test -x "$APKSIGNER_BIN" || { echo "apksigner not found under $SDK_ROOT/build-to
   for asset in \
     "assets/models/fish_detector_yolox_nano_v0_1.onnx" \
     "assets/models/slimsam/onnx/vision_encoder_quantized.onnx" \
-    "assets/models/slimsam/onnx/prompt_encoder_mask_decoder_quantized.onnx"
+    "assets/models/slimsam/onnx/prompt_encoder_mask_decoder_quantized.onnx" \
+    "assets/models/fish_classifier_v0_2.tflite" \
+    "assets/models/fish_classifier_v0_2.metadata.json" \
+    "assets/models/class_map.json" \
+    "assets/models/tensor_contract.json" \
+    "assets/models/model_release_contract.json"
   do
     sum=$(unzip -p "$APK_PATH" "$asset" | sha256sum | awk '{print $1}')
     echo "$sum  $asset"
@@ -180,6 +219,16 @@ echo "$APK_SHA256  app/build/outputs/apk/debug/app-debug.apk" > "$VERIFY_DIR/apk
 YOLOX_SHA=$(unzip -p "$APK_PATH" "assets/models/fish_detector_yolox_nano_v0_1.onnx" | sha256sum | awk '{print $1}')
 ENC_SHA=$(unzip -p "$APK_PATH" "assets/models/slimsam/onnx/vision_encoder_quantized.onnx" | sha256sum | awk '{print $1}')
 DEC_SHA=$(unzip -p "$APK_PATH" "assets/models/slimsam/onnx/prompt_encoder_mask_decoder_quantized.onnx" | sha256sum | awk '{print $1}')
+CLASSIFIER_SHA=$(unzip -p "$APK_PATH" "assets/models/fish_classifier_v0_2.tflite" | sha256sum | awk '{print $1}')
+test "$CLASSIFIER_SHA" = "29c2f2fd1608178f023b8e35edf632c0dd685df4a7ae1c3562220a7352ccce18" || {
+  echo "Classifier model SHA-256 mismatch: $CLASSIFIER_SHA" >&2
+  exit 1
+}
+CLASSIFIER_TRACE_STATUS=$(python3 - "$STAGING_DIR/tests/classifier/status.json" <<'PYEOF'
+import json, sys
+print(json.load(open(sys.argv[1], encoding="utf-8"))["status"])
+PYEOF
+)
 
 cat > "$VERIFY_DIR/build-metadata.txt" <<EOF
 task_id=FISH_MASK_ANDROID_P0_V2_2_2_FISH_CROP_PARITY_AND_APK_DELIVERY
@@ -193,6 +242,8 @@ apksigner_verified=true
 yolox_apk_sha256=$YOLOX_SHA
 slimsam_encoder_apk_sha256=$ENC_SHA
 slimsam_decoder_apk_sha256=$DEC_SHA
+classifier_tflite_apk_sha256=$CLASSIFIER_SHA
+classifier_api36_four_photo_status=$CLASSIFIER_TRACE_STATUS
 built_at_utc=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 EOF
 
