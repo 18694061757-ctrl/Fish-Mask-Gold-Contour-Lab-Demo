@@ -1,14 +1,12 @@
 package com.yujian.fishmasklab.runtime
 
 import android.content.Context
-import android.graphics.Bitmap
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.yujian.fishmasklab.app.LoadedFishPhoto
 import com.yujian.fishmasklab.app.ExifPhotoLoader
-import com.yujian.fishmasklab.domain.PipelineState
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicLong
@@ -21,7 +19,6 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -176,18 +173,6 @@ class FishClassifierFourPhotoInstrumentationTest {
     val classifierResult = CompletableDeferred<FishClassifierResult>()
     val classifierScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     var classifierJob: Job? = null
-    val eventCollector = launch {
-      coordinator.events.collect { event ->
-        if (event is PipelineProgressEvent.StateChanged &&
-          event.photoGenerationId == generationId &&
-          event.state == PipelineState.SAM_PREPROCESSING &&
-          !samPreprocessNs.isCompleted
-        ) {
-          samPreprocessNs.complete(SystemClock.elapsedRealtimeNanos())
-        }
-      }
-    }
-
     try {
       assertTrue(detector.ensureLoaded())
       classifier.ensureReady()
@@ -204,6 +189,9 @@ class FishClassifierFourPhotoInstrumentationTest {
             }.onSuccess { classifierResult.complete(it) }
               .onFailure { classifierResult.completeExceptionally(it) }
           }
+        },
+        onSlimSamPreprocessingStarted = { timestampNs ->
+          samPreprocessNs.complete(timestampNs)
         },
       )
       assertTrue("Recognition task should be accepted", taskId > 0L)
@@ -223,7 +211,6 @@ class FishClassifierFourPhotoInstrumentationTest {
           "slimSamPreprocessNs=$realSamPreprocessNs",
       )
     } finally {
-      eventCollector.cancel()
       classifierJob?.cancelAndJoin()
       classifierScope.coroutineContext[Job]?.cancel()
       runCatching { coordinator.shutdown() }

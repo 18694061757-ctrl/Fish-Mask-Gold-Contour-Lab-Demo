@@ -369,6 +369,7 @@ class RecognitionPipelineCoordinator(
     photoPickStartNs: Long = SystemClock.elapsedRealtimeNanos(),
     photoLoadStageSpans: List<RuntimeStageSpan> = emptyList(),
     onDetectionReady: ((taskId: Long, photoGenerationId: Long, detection: FishDetection) -> Unit)? = null,
+    onSlimSamPreprocessingStarted: ((timestampNs: Long) -> Unit)? = null,
   ): Long {
     if (shutdownStarted.get()) {
       return -1L
@@ -601,8 +602,12 @@ class RecognitionPipelineCoordinator(
             recorder = performanceRecorder,
             onStage = { stage ->
               when (stage) {
-                SlimSamStage.PREPROCESSING ->
+                SlimSamStage.PREPROCESSING -> {
+                  val startedNs = SystemClock.elapsedRealtimeNanos()
+                  runCatching { onSlimSamPreprocessingStarted?.invoke(startedNs) }
+                    .onFailure { Log.e("RecognitionPipelineCoordinator", "SlimSAM preprocess observer failed", it) }
                   emitIfCurrent(taskId, photoGenerationId, PipelineState.SAM_PREPROCESSING, detection = detection)
+                }
                 SlimSamStage.ENCODER ->
                   emitIfCurrent(taskId, photoGenerationId, PipelineState.SAM_ENCODER, detection = detection)
                 else -> Unit
