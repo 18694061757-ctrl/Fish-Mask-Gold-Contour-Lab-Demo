@@ -220,7 +220,7 @@ jobs:
         run: rm -f debug.keystore
 
   api36-classifier-regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Checkout exact Main commit
@@ -256,6 +256,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          disable-linux-hw-accel: false
           disable-animations: true
           script: |
             set +e
