@@ -1,6 +1,6 @@
 # Resource Dependency Closure V1
 
-Locked target 3f7564d421ed922f604963d7475505c42fb5d25d, source 3bdddf697a6286ab9fdc0495a0f0777dcc11dff0; 70 source Kotlin files and 21 target snapshots. The manifest contains 208 resource records, including 204 included payload files and four external model assets recorded by SHA but not copied.
+Locked target 58890db7ebf2eea4494aacb2ac20fb83504b1034, source 75929bff405e68c19a19151dae1bc1631638bb33; 70 source Kotlin files and 21 target snapshots. The manifest contains 208 resource records, including 204 included payload files and four external model assets recorded by SHA but not copied.
 
 Dependency flow: ViewModel owns EXIF-corrected Bitmap/generation and recognition jobs; parallel models remain target-owned. One GLES3 host owns the adapted Tab2 scene. WaterWorld stages scene resources and owns glass/ecology. Core volume is inside WATER_INTERIOR. The scene shares one monotonic clock across Task Energy, photo and perimeter. Fish branch consumes live perimeter and true contour; existing Compose Canvas/receipt/stability remains the endpoint.
 

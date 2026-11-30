@@ -1,6 +1,6 @@
 # Fish-Mask × AI Orb Architecture Contract V1
 
-Target Main lock: 3f7564d421ed922f604963d7475505c42fb5d25d. AI-Orb source Main lock: 3bdddf697a6286ab9fdc0495a0f0777dcc11dff0. P0-01 freezes source reuse, geometry and handoff only; no production code is changed and no runtime pass is claimed.
+Target Main lock: 58890db7ebf2eea4494aacb2ac20fb83504b1034. AI-Orb source Main lock: 75929bff405e68c19a19151dae1bc1631638bb33. P0-01 freezes source reuse, geometry and handoff only; no production code is changed and no runtime pass is claimed.
 
 Intended business sequence: EXIF-corrected photo; YOLOX, SlimSAM and TFLite parallel inference; Orb emits water energy; energy contacts photo; perimeter refraction and L1-L4 circulation; branch from live perimeter to real quality-gated ContourData; branch arrival triggers existing contour Canvas; true draw receipt remains stable one second; existing reveal policy may show ready Chinese species. Static image only evidences KF01-KF04. KF05/KF06 are based on existing contour/receipt/stability business logic, not shown complete in reference.
 

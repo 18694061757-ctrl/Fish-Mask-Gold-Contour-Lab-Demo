@@ -1,6 +1,6 @@
 # AI-Orb-Demo Reuse Audit V1
 
-Locked source Main: 3bdddf697a6286ab9fdc0495a0f0777dcc11dff0. Historical source pack was available and CRC-checked, but it records a different package source HEAD d2a455d01e9af89a2acb99f387c9a47181428a67. This package instead hashes each source file against current Main. Per-file symbols, blob, imports and target path are in SOURCE_MIGRATION_MAP_V1.csv/json.
+Locked source Main: 75929bff405e68c19a19151dae1bc1631638bb33. Historical source pack was available and CRC-checked, but it records a different package source HEAD d2a455d01e9af89a2acb99f387c9a47181428a67. This package instead hashes each source file against current Main. Per-file symbols, blob, imports and target path are in SOURCE_MIGRATION_MAP_V1.csv/json.
 
 | capability | source implementation | decision | ownership |
 |---|---|---|---|

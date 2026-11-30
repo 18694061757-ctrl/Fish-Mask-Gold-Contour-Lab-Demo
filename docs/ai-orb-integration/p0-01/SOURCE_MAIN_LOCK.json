@@ -1,7 +1,8 @@
 {
   "branch": "main",
-  "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+  "commit": "75929bff405e68c19a19151dae1bc1631638bb33",
   "commits_since_previous_known_main": [
+    "75929bff405e68c19a19151dae1bc1631638bb33\t3bdddf697a6286ab9fdc0495a0f0777dcc11dff0\tfix: make API36 SDK package verification resilient",
     "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0\t614f25495e22175526e68e84ec1ca32fc3707e16\tfix: close P0-01 API36 evidence validation"
   ],
   "historical_package_source_head": "d2a455d01e9af89a2acb99f387c9a47181428a67",
