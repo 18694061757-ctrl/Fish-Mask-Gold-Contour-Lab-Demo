@@ -1,0 +1,89 @@
+{
+  "source_canvas_px": [
+    1254,
+    1254
+  ],
+  "coordinate_space": "normalized canvas; visual estimate",
+  "fish": [
+    {
+      "id": "fish_01",
+      "asset": "05_FISH/fish_01.png",
+      "mask": "10_DEPTH/occlusion_masks/fish_01_alpha.png",
+      "mesh": "05_FISH/meshes/fish_01_mesh.json",
+      "placement_estimate": {
+        "center": [
+          0.69,
+          0.397
+        ],
+        "width_d": 0.205,
+        "facing": "right",
+        "depth_order": 0.52
+      },
+      "texture_size_px": [
+        1680,
+        624
+      ],
+      "orientation": "right-facing"
+    },
+    {
+      "id": "fish_02",
+      "asset": "05_FISH/fish_02.png",
+      "mask": "10_DEPTH/occlusion_masks/fish_02_alpha.png",
+      "mesh": "05_FISH/meshes/fish_02_mesh.json",
+      "placement_estimate": {
+        "center": [
+          0.455,
+          0.448
+        ],
+        "width_d": 0.165,
+        "facing": "right",
+        "depth_order": 0.6
+      },
+      "texture_size_px": [
+        1301,
+        464
+      ],
+      "orientation": "right-facing"
+    },
+    {
+      "id": "fish_03",
+      "asset": "05_FISH/fish_03.png",
+      "mask": "10_DEPTH/occlusion_masks/fish_03_alpha.png",
+      "mesh": "05_FISH/meshes/fish_03_mesh.json",
+      "placement_estimate": {
+        "center": [
+          0.56,
+          0.481
+        ],
+        "width_d": 0.155,
+        "facing": "right",
+        "depth_order": 0.66
+      },
+      "texture_size_px": [
+        976,
+        381
+      ],
+      "orientation": "right-facing"
+    },
+    {
+      "id": "fish_04",
+      "asset": "05_FISH/fish_04.png",
+      "mask": "10_DEPTH/occlusion_masks/fish_04_alpha.png",
+      "mesh": "05_FISH/meshes/fish_04_mesh.json",
+      "placement_estimate": {
+        "center": [
+          0.476,
+          0.535
+        ],
+        "width_d": 0.145,
+        "facing": "right",
+        "depth_order": 0.72
+      },
+      "texture_size_px": [
+        912,
+        367
+      ],
+      "orientation": "right-facing"
+    }
+  ]
+}

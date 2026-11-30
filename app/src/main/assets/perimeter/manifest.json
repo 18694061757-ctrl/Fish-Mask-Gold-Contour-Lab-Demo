@@ -1,0 +1,60 @@
+{
+  "schema_version": "fish-mask-perimeter-assets-v1",
+  "source_resource_pack_sha256": "e75b3a334e2e1b33412e1e31676f9cc622bd5c59c308fd0b9e4af7912d49e658",
+  "files": {
+    "textures/L1_RGBA.png": {
+      "asset_path": "perimeter/textures/L1_RGBA.png",
+      "sha256": "9001b0220c43dca0ed19779527ba7f4857b94e43888f96ed65682576a0e84277"
+    },
+    "textures/L1_NORMAL_RGB.png": {
+      "asset_path": "perimeter/textures/L1_NORMAL_RGB.png",
+      "sha256": "60959caa2ac6ce4c107cf5475118ae56644491eaeac1e67749b443391f69dbe7"
+    },
+    "textures/L1_FLOW_RG.png": {
+      "asset_path": "perimeter/textures/L1_FLOW_RG.png",
+      "sha256": "20673022e17f37b55d4fd8f9524e3f8bd9f14a1c263ea9174ae8f1e94644cd98"
+    },
+    "textures/L2_RGBA.png": {
+      "asset_path": "perimeter/textures/L2_RGBA.png",
+      "sha256": "a38eaf63949c2060d6d0830d9f9b819e014266bb3eb0a880db2422be8a1388de"
+    },
+    "textures/L2_NORMAL_RGB.png": {
+      "asset_path": "perimeter/textures/L2_NORMAL_RGB.png",
+      "sha256": "f5855171957e039d4f52b38d3e77f5b9c6089eba135ffb192ec212ec9a33711c"
+    },
+    "textures/L2_FLOW_RG.png": {
+      "asset_path": "perimeter/textures/L2_FLOW_RG.png",
+      "sha256": "20673022e17f37b55d4fd8f9524e3f8bd9f14a1c263ea9174ae8f1e94644cd98"
+    },
+    "textures/L3_RGBA.png": {
+      "asset_path": "perimeter/textures/L3_RGBA.png",
+      "sha256": "a43bdf1fa5436ff9e588ee138e54f8c2b861e07a999f97fc78f58caaaa90220e"
+    },
+    "textures/L3_NORMAL_RGB.png": {
+      "asset_path": "perimeter/textures/L3_NORMAL_RGB.png",
+      "sha256": "087b5772835ede06773b6dc6575e809459da01e5814d5ec14e570b71d05051ed"
+    },
+    "textures/L3_FLOW_RG.png": {
+      "asset_path": "perimeter/textures/L3_FLOW_RG.png",
+      "sha256": "20673022e17f37b55d4fd8f9524e3f8bd9f14a1c263ea9174ae8f1e94644cd98"
+    },
+    "textures/L4_DROPLET_ATLAS_RGBA.png": {
+      "asset_path": "perimeter/textures/L4_DROPLET_ATLAS_RGBA.png",
+      "sha256": "d334916f91046fc92995dfa8cc40d9892642f02dfe220e26655fdfe62e7c1b10"
+    },
+    "geometry/CLOSED_ARC_LENGTH_LUT.json": {
+      "asset_path": "perimeter/geometry/CLOSED_ARC_LENGTH_LUT.json",
+      "sha256": "054e945a9732dcbbf6dd5b15a2b81e79305b9a14325e37384c1f9db73d36a231"
+    },
+    "motion/KF01_KF06.json": {
+      "asset_path": "perimeter/motion/KF01_KF06.json",
+      "sha256": "aabdb380cbc8186aa8d78c84a5784db0875159aa94cfa382189b60be239406cd"
+    }
+  },
+  "relative_speed": {
+    "L1": 1,
+    "L2": 0.72,
+    "L3": 1.31,
+    "L4": 0.94
+  }
+}

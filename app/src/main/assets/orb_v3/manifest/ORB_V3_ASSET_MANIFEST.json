@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "AI_ORB_V3_WEBP_VOLUME_MANIFEST_1_0",
+  "architecture": "WebP-First 3D Volume Hybrid Rendering (GLES 3.0)",
+  "generatorSeed": 20261120,
+  "referenceMaster": {
+    "path": "public/assets/aistudio/____________910d1531.png",
+    "sha256": "910d15313b39ee2afa277356c46290e2cb7739b80a60e9ab4efaa14a29d74122",
+    "width": 1254,
+    "height": 1254,
+    "immutable": true,
+    "referenceRegionsPath": "tools/orb-v3-generator/reference/REFERENCE_VISUAL_REGIONS.json"
+  },
+  "volume": {
+    "id": "fluid_color_volume",
+    "uniformName": "uFluidVolume",
+    "textureUnit": 1,
+    "width": 256,
+    "height": 256,
+    "depth": 32,
+    "format": "LOSSLESS_RGBA_WEBP",
+    "colorSpace": "SRGB_RGB_LINEAR_ALPHA",
+    "premultipliedAlpha": false,
+    "meniscusSource": "GPU_SINGLE_SOURCE_CORE_GLASS_FRAG",
+    "yAxisConvention": "ROW_0_IS_TOP_PLUS_Y_SHADER_FLIPS_V",
+    "gpuTarget": "GL_TEXTURE_3D",
+    "gpuInternalFormat": "GL_SRGB8_ALPHA8",
+    "gpuMemoryBytes": 8388608,
+    "sliceCount": 32,
+    "slices": [
+      {
+        "zIndex": 0,
+        "path": "volume/fluid_color_z00.webp",
+        "bytes": 280,
+        "sha256": "e0518ca9cfc22df378d6d6d5a97e7a14b658221211a82ce79f78502cea910961"
+      },
+      {
+        "zIndex": 1,
+        "path": "volume/fluid_color_z01.webp",
+        "bytes": 3090,
+        "sha256": "f818f59b9f2e3bcddae3e23987f568a6a35b1963090bb2f305bf6f9b81b4b576"
+      },
+      {
+        "zIndex": 2,
+        "path": "volume/fluid_color_z02.webp",
+        "bytes": 6202,
+        "sha256": "446d8ffaf053fffe73c525554790cf8bb513087f4a771dc3bc37e1b553e8033b"
+      },
+      {
+        "zIndex": 3,
+        "path": "volume/fluid_color_z03.webp",
+        "bytes": 9174,
+        "sha256": "b217c082bee8ab8c0f9f581daa3458f7ef571d15db1d2297ee494cd4d755a94a"
+      },
+      {
+        "zIndex": 4,
+        "path": "volume/fluid_color_z04.webp",
+        "bytes": 11474,
+        "sha256": "fe917b438ce3b8f0afdc73a8d1d9b8fd854bd997cb189c1b3274b42134d9c49b"
+      },
+      {
+        "zIndex": 5,
+        "path": "volume/fluid_color_z05.webp",
+        "bytes": 13510,
+        "sha256": "9f27b03a97f55b887c0055fdc7e611b1c2e920e788d174a5e253e4d6b300943f"
+      },
+      {
+        "zIndex": 6,
+        "path": "volume/fluid_color_z06.webp",
+        "bytes": 15022,
+        "sha256": "ac6ac6ac06c201e58559187d994832fce8a42ae69f3357348287fa3932809b52"
+      },
+      {
+        "zIndex": 7,
+        "path": "volume/fluid_color_z07.webp",
+        "bytes": 16468,
+        "sha256": "6b74e282f2775852c72c8777e66c25983184fb4dbd9f93b1f0f66307747ab7fe"
+      },
+      {
+        "zIndex": 8,
+        "path": "volume/fluid_color_z08.webp",
+        "bytes": 18032,
+        "sha256": "d0ce5b2a3de11597d8652965a79a5765d852fe8b78cbabad47003cda9cacc5c1"
+      },
+      {
+        "zIndex": 9,
+        "path": "volume/fluid_color_z09.webp",
+        "bytes": 19070,
+        "sha256": "349dfb5b23c95b05d7c4975d88c7a6afbfa241fc37ad283fc6e22de919adefc8"
+      },
+      {
+        "zIndex": 10,
+        "path": "volume/fluid_color_z10.webp",
+        "bytes": 19702,
+        "sha256": "cf02311e0e7212788f49360cfd53c06971a622b0c75c864e2a094d4368149c41"
+      },
+      {
+        "zIndex": 11,
+        "path": "volume/fluid_color_z11.webp",
+        "bytes": 20210,
+        "sha256": "db3fd10c70f8b1d80f4d70afd59da2f12034ad15ee0915dcf380faf521611bda"
+      },
+      {
+        "zIndex": 12,
+        "path": "volume/fluid_color_z12.webp",
+        "bytes": 19710,
+        "sha256": "c52d1b4261874ce7cbed25a9dd3f2af6af5267e5a7d383d7199bbb511098a4db"
+      },
+      {
+        "zIndex": 13,
+        "path": "volume/fluid_color_z13.webp",
+        "bytes": 20680,
+        "sha256": "33321c3477aaca4c9d8b850be9bf098b16ef1c3202ea0c1372e030d436e60f04"
+      },
+      {
+        "zIndex": 14,
+        "path": "volume/fluid_color_z14.webp",
+        "bytes": 25702,
+        "sha256": "f37f0b1b858e44f184f9bef13cf485552ffe67c81dac058ea2da5974bcc7f979"
+      },
+      {
+        "zIndex": 15,
+        "path": "volume/fluid_color_z15.webp",
+        "bytes": 30556,
+        "sha256": "14c424c95f2898606c6b81796983defccec80de8c5fccc21932f04f909369cc9"
+      },
+      {
+        "zIndex": 16,
+        "path": "volume/fluid_color_z16.webp",
+        "bytes": 33864,
+        "sha256": "6d5bf0227f6f3026d3701e4d041d40012d68df6d77eb1d406a92703f348b8a46"
+      },
+      {
+        "zIndex": 17,
+        "path": "volume/fluid_color_z17.webp",
+        "bytes": 35282,
+        "sha256": "c01e4a6dc7ccecb82cda3497cecccbcd75e9f83a2d3a2dc436f382dd49a5f67e"
+      },
+      {
+        "zIndex": 18,
+        "path": "volume/fluid_color_z18.webp",
+        "bytes": 37188,
+        "sha256": "9e42cb1c14f8b9f69d166d88d162e10a97aa74a60e28d225e49f3a8f27c884b7"
+      },
+      {
+        "zIndex": 19,
+        "path": "volume/fluid_color_z19.webp",
+        "bytes": 39386,
+        "sha256": "ad208eea52ddd8291ee48f8d2c18f127071d6c660cdc5dfae3526fd36ec20501"
+      },
+      {
+        "zIndex": 20,
+        "path": "volume/fluid_color_z20.webp",
+        "bytes": 41428,
+        "sha256": "beb4fe15b5baa55587f14e9bb86f9d12a72f04b41c033686a0cc717e94bb1b02"
+      },
+      {
+        "zIndex": 21,
+        "path": "volume/fluid_color_z21.webp",
+        "bytes": 42116,
+        "sha256": "9ae8523dcd911d9cb6da37e967c772d4c79559872df0d3ef13d07d2ba152d302"
+      },
+      {
+        "zIndex": 22,
+        "path": "volume/fluid_color_z22.webp",
+        "bytes": 42758,
+        "sha256": "29901876e028f5e3c23e3182f5f523f6e3f283d3829a54352d035ce676fa7c2c"
+      },
+      {
+        "zIndex": 23,
+        "path": "volume/fluid_color_z23.webp",
+        "bytes": 41714,
+        "sha256": "315f17359379ba7f86a1eff77aaee65d5face4bb3e9a03ad341a17504308e4bb"
+      },
+      {
+        "zIndex": 24,
+        "path": "volume/fluid_color_z24.webp",
+        "bytes": 39688,
+        "sha256": "e07a79998cca6d780ffe3ffb72d848dfefa364b7c5b895747632c137b730d24b"
+      },
+      {
+        "zIndex": 25,
+        "path": "volume/fluid_color_z25.webp",
+        "bytes": 35608,
+        "sha256": "ae725619b70831be17d086e895ab93814b9bb760c69ce99539552cd29881f4de"
+      },
+      {
+        "zIndex": 26,
+        "path": "volume/fluid_color_z26.webp",
+        "bytes": 30642,
+        "sha256": "683d4888ccea336d6673c828eb25d732cc705ecc809c5cb2d8859e6609f711a6"
+      },
+      {
+        "zIndex": 27,
+        "path": "volume/fluid_color_z27.webp",
+        "bytes": 25830,
+        "sha256": "a8f5ae056b4070dd36cc880792f643bf2215e3ce5502da5f98d0ee8585cfdba0"
+      },
+      {
+        "zIndex": 28,
+        "path": "volume/fluid_color_z28.webp",
+        "bytes": 19996,
+        "sha256": "1e3bc6153004cfb22c0e66f5bc654aef3a89bac65222ab106a9e60c1cd054c5a"
+      },
+      {
+        "zIndex": 29,
+        "path": "volume/fluid_color_z29.webp",
+        "bytes": 12766,
+        "sha256": "9c79a2c8c796d99e98cb6920f1fe81327dee81d84025e38d893e4f8baa0ceda5"
+      },
+      {
+        "zIndex": 30,
+        "path": "volume/fluid_color_z30.webp",
+        "bytes": 6742,
+        "sha256": "8a1998cd3cd64729a821627968661bb140f33a60b3f0d13cc43457698e8fac04"
+      },
+      {
+        "zIndex": 31,
+        "path": "volume/fluid_color_z31.webp",
+        "bytes": 216,
+        "sha256": "fefc0ce809112ebdcae75ef5b33ed49c06f905a0b807ee47fdbabc36eb8b689d"
+      }
+    ]
+  },
+  "maps": [
+    {
+      "id": "emerald_distribution",
+      "path": "maps/emerald_distribution.webp",
+      "width": 256,
+      "height": 256,
+      "colorSpace": "LINEAR_DATA",
+      "gpuInternalFormat": "GL_RGBA8",
+      "channels": "R=emerald_curtain, G=silk_grain, B=meniscus_ripple, A=absorption_mod",
+      "uniformName": "uFluidDetailMap",
+      "textureUnit": 2,
+      "bytes": 157210,
+      "sha256": "722ed270e1979f558c288d912edd5754ed3db05cb3b026a3dfbbef6c6ebc2cba"
+    },
+    {
+      "id": "caustics",
+      "path": "optics/caustics.webp",
+      "width": 256,
+      "height": 256,
+      "colorSpace": "LINEAR_DATA",
+      "gpuInternalFormat": "GL_RGBA8",
+      "channels": "R=primary_curved_caustics, G=secondary_curved_caustics, B=fine_filaments, A=convergence_nodes",
+      "uniformName": "uCausticsMap",
+      "textureUnit": 3,
+      "bytes": 129344,
+      "sha256": "fe87aa5612d64faf1d6081c97eabbbf1cefd37f54c7d2de5f78d06bb1833a9ab"
+    },
+    {
+      "id": "glass_environment",
+      "path": "optics/glass_environment.webp",
+      "width": 512,
+      "height": 256,
+      "colorSpace": "SRGB",
+      "gpuInternalFormat": "GL_SRGB8_ALPHA8",
+      "channels": "RGB=equirectangular_crystal_studio_env, A=specular_weight",
+      "uniformName": "uGlassEnvMap",
+      "textureUnit": 4,
+      "bytes": 16686,
+      "sha256": "0f4e50d174d50474ce53bac6d4673d1ac6182c712b93819a823ac2615031ef3a"
+    }
+  ],
+  "summary": {
+    "totalWebpFiles": 35,
+    "totalDiskBytes": 1037346,
+    "totalGpuMemoryBytes": 9437184,
+    "totalGpuMemoryMiB": 9.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "space": "normalized canvas; visual reconstruction",
+  "key_light": {
+    "position": [
+      0.33,
+      0.22
+    ],
+    "color_srgb": "#ffe39a",
+    "intensity_relative": 1,
+    "radius_px": 100
+  },
+  "cool_fill": {
+    "position": [
+      0.78,
+      0.43
+    ],
+    "color_srgb": "#51e8ff",
+    "intensity_relative": 0.56
+  },
+  "rim_light": {
+    "position": [
+      0.64,
+      0.86
+    ],
+    "color_srgb": "#71fdff",
+    "intensity_relative": 0.7
+  },
+  "ambient": "#0c5c61",
+  "bloom": "preview-only, not baked into maps",
+  "confidence": "LOW"
+}

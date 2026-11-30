@@ -1,0 +1,82 @@
+{
+  "atlas": {
+    "file": "rock_atlas.png",
+    "width": 2172,
+    "height": 724
+  },
+  "instances": [
+    {
+      "id": "rock_01",
+      "atlas_rect_px": [
+        128,
+        141,
+        727,
+        630
+      ],
+      "atlas_rect_uv": [
+        0.058932,
+        0.194751,
+        0.334715,
+        0.870166
+      ],
+      "crop_rect_px": [
+        120,
+        133,
+        735,
+        638
+      ],
+      "area_px": 226686,
+      "asset": "individual/rock_01.png",
+      "mask": "masks/rock_01_alpha.png"
+    },
+    {
+      "id": "rock_02",
+      "atlas_rect_px": [
+        960,
+        336,
+        1488,
+        586
+      ],
+      "atlas_rect_uv": [
+        0.441989,
+        0.464088,
+        0.685083,
+        0.809392
+      ],
+      "crop_rect_px": [
+        952,
+        328,
+        1496,
+        594
+      ],
+      "area_px": 105284,
+      "asset": "individual/rock_02.png",
+      "mask": "masks/rock_02_alpha.png"
+    },
+    {
+      "id": "rock_03",
+      "atlas_rect_px": [
+        1757,
+        373,
+        2014,
+        584
+      ],
+      "atlas_rect_uv": [
+        0.808932,
+        0.515193,
+        0.927256,
+        0.80663
+      ],
+      "crop_rect_px": [
+        1749,
+        365,
+        2022,
+        592
+      ],
+      "area_px": 42159,
+      "asset": "individual/rock_03.png",
+      "mask": "masks/rock_03_alpha.png"
+    }
+  ],
+  "segmentation": "alpha > 8 connected components; generated atlas, not traced from source master"
+}

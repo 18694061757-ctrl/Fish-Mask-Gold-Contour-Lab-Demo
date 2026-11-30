@@ -57,7 +57,9 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -72,6 +74,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -105,8 +109,18 @@ import com.yujian.fishmasklab.runtime.FishClassificationStatus
 import com.yujian.fishmasklab.runtime.FishSpeciesRevealPolicy
 import com.yujian.fishmasklab.renderer.ContourDrawReceipt
 import com.yujian.fishmasklab.renderer.FishContourGlowCanvas
-import com.yujian.fishmasklab.renderer.WaterOverlayEffect02Canvas
 import com.yujian.fishmasklab.renderer.rememberAnimationTimelineState
+import com.yujian.fishmasklab.integration.orb.task.PhotoTextureUploadReceipt
+import com.yujian.fishmasklab.integration.orb.task.Tab2DebugOptions
+import com.yujian.fishmasklab.integration.orb.task.TaskSceneLayoutSnapshot
+import com.yujian.fishmasklab.integration.orb.ui.Tab2WaterWorldCanvas
+
+private data class WindowBounds(
+  val left: Float,
+  val top: Float,
+  val width: Float,
+  val height: Float,
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -242,6 +256,10 @@ fun FishMaskHomeScreen(
               onFpsSampled = viewModel::onFpsSampled,
               onContourFullyDrawn = viewModel::onContourFullyDrawn,
               onContourStable = viewModel::onContourStable,
+              currentPhotoGenerationId = viewModel::currentPhotoGenerationId,
+              createPhotoUploadRequest = viewModel::createPhotoTextureUploadRequest,
+              onPhotoUploadReceipt = viewModel::onPhotoTextureUploadReceipt,
+              onFishEnergyArrived = viewModel::onFishEnergyArrived,
             )
           }
         }
@@ -501,6 +519,10 @@ private fun PhotoStageSection(
   onFpsSampled: (Float) -> Unit,
   onContourFullyDrawn: (String, String, Long) -> Unit,
   onContourStable: (String, Long, Long) -> Unit,
+  currentPhotoGenerationId: () -> Long,
+  createPhotoUploadRequest: (Long, Long) -> com.yujian.fishmasklab.integration.orb.task.PhotoTextureUploadRequest?,
+  onPhotoUploadReceipt: (PhotoTextureUploadReceipt) -> Unit,
+  onFishEnergyArrived: (Long, String, Long) -> Unit,
 ) {
   val bitmap: Bitmap? = uiState.displayBitmap
   val mapper: ImageCoordinateMapper? = uiState.coordinateMapper
@@ -518,6 +540,28 @@ private fun PhotoStageSection(
     val displayRect = remember(mapper, viewportWidthPx, viewportHeightPx) {
       mapper?.computeDisplayRect(viewportWidthPx, viewportHeightPx)
     }
+    var viewportBounds by remember { mutableStateOf<WindowBounds?>(null) }
+    var surfaceBounds by remember { mutableStateOf<WindowBounds?>(null) }
+    val liveLayout = remember(viewportBounds, surfaceBounds, displayRect) {
+      val view = viewportBounds
+      val surface = surfaceBounds
+      val fitted = displayRect
+      if (view == null || surface == null || fitted == null || fitted.width <= 1f || fitted.height <= 1f) {
+        null
+      } else {
+        TaskSceneLayoutSnapshot.fromComposeWindowBounds(
+          surfaceWindowLeftPx = surface.left,
+          surfaceWindowTopPx = surface.top,
+          surfaceWidthPx = surface.width.toInt(),
+          surfaceHeightPx = surface.height.toInt(),
+          photoWindowLeftPx = view.left + fitted.left,
+          photoWindowTopPx = view.top + fitted.top,
+          photoWindowRightPx = view.left + fitted.right,
+          photoWindowBottomPx = view.top + fitted.bottom,
+          photoCornerRadiusPx = with(density) { 18.dp.toPx() },
+        )
+      }
+    }
     val contourIdentity = uiState.contourIdentity.takeIf { uiState.contourData != null }
     val drawIdentity = remember(contourIdentity, uiState.replayToken, displayRect) {
       if (contourIdentity == null || displayRect == null) null else listOf(
@@ -531,7 +575,8 @@ private fun PhotoStageSection(
     }
     val drawReceipt = remember(drawIdentity) { ContourDrawReceipt() }
     val timeline = rememberAnimationTimelineState(
-      isActive = uiState.isResultVisible && uiState.contourData != null,
+      isActive = uiState.isResultVisible && uiState.contourData != null &&
+        uiState.fishBranchArrivalIdentity == contourIdentity,
       replayToken = uiState.replayToken,
       totalWindowMs = uiState.contourConfig.totalTimelineMs,
       contourIdentity = contourIdentity,
@@ -547,6 +592,10 @@ private fun PhotoStageSection(
       modifier = Modifier
         .fillMaxSize()
         .testTag("result_photo_viewport")
+        .onGloballyPositioned { coords ->
+          val pos = coords.positionInWindow()
+          viewportBounds = WindowBounds(pos.x, pos.y, coords.size.width.toFloat(), coords.size.height.toFloat())
+        }
         .pointerInput(uiState.isResultVisible, mapper, viewportWidthPx, viewportHeightPx) {
           if (uiState.isResultVisible && mapper != null) {
             detectTapGestures { offset ->
@@ -557,23 +606,42 @@ private fun PhotoStageSection(
       contentAlignment = Alignment.Center,
     ) {
       if (bitmap != null && !bitmap.isRecycled) {
-        val imageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
-        Image(
-          bitmap = imageBitmap,
-          contentDescription = stringResource(R.string.cd_catch_photo),
+        if (uiState.uploadedPhotoGenerationId != uiState.photoGenerationId) {
+          val imageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
+          Image(
+            bitmap = imageBitmap,
+            contentDescription = stringResource(R.string.cd_catch_photo),
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit,
+          )
+        }
+        Tab2WaterWorldCanvas(
+          layoutSnapshot = liveLayout,
+          bottomInsetPx = 0f,
+          photoGenerationId = uiState.photoGenerationId,
+          photoMapper = mapper,
+          contourIdentity = contourIdentity,
+          contourData = uiState.contourData,
+          currentPhotoGenerationId = currentPhotoGenerationId,
+          createPhotoUploadRequest = createPhotoUploadRequest,
+          onPhotoUploadReceipt = onPhotoUploadReceipt,
+          onFishEnergyArrived = onFishEnergyArrived,
+          restartToken = uiState.replayToken,
+          togglePlayPauseToken = 0,
+          debugOptions = Tab2DebugOptions.Default,
+          onStatusChanged = { _ -> },
+          onSurfaceWindowBoundsChanged = { left, top, width, height ->
+            surfaceBounds = WindowBounds(left, top, width.toFloat(), height.toFloat())
+          },
           modifier = Modifier.fillMaxSize(),
-          contentScale = ContentScale.Fit,
         )
       }
 
-      // Effect 02 perimeter water light + Fish Contour Glow V1.3 (only when real verified contour exists)
-      if (uiState.isResultVisible && uiState.contourData != null && displayRect != null) {
-        WaterOverlayEffect02Canvas(
-          elapsedMs = timeline.elapsedMs,
-          displayRect = displayRect,
-          config = uiState.effect02Config,
-          modifier = Modifier.fillMaxSize(),
-        )
+      // Perimeter L1-L4 are owned by the GLES host. The real contour remains Compose-owned and
+      // starts only after that generation's branch arrival receipt.
+      if (uiState.isResultVisible && uiState.contourData != null && displayRect != null &&
+        uiState.fishBranchArrivalIdentity == contourIdentity
+      ) {
         FishContourGlowCanvas(
           contourData = uiState.contourData,
           elapsedMs = timeline.elapsedMs,

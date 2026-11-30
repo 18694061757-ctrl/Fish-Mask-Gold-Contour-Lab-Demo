@@ -1,0 +1,42 @@
+{
+  "canvas_px": [
+    1254,
+    1254
+  ],
+  "coordinate_origin": "top_left",
+  "unit": "normalized_canvas",
+  "source": "visual estimate from inline master; no raster measurements available",
+  "confidence": "LOW_TO_MEDIUM",
+  "sphere": {
+    "center": [
+      0.5,
+      0.4864433811802233
+    ],
+    "radii": [
+      0.34688995215311,
+      0.34609250398724084
+    ],
+    "outer_bounds_px": [
+      192,
+      176,
+      1062,
+      1044
+    ],
+    "inner_radii_px": [
+      417,
+      416
+    ],
+    "glass_shell_width_px_estimate": 18,
+    "masks": {
+      "outer": "03_SPHERE/sphere_outer_mask.png",
+      "cavity": "03_SPHERE/cavity_alpha.png",
+      "glass_shell": "03_SPHERE/glass_shell_mask.png",
+      "glass_front_arc": "03_SPHERE/glass_front_arc_mask.png",
+      "glass_back_arc": "03_SPHERE/glass_back_arc_mask.png"
+    }
+  },
+  "notes": [
+    "Masks are reconstruction geometry, not traced source pixels.",
+    "Front/back arc split is an authoring aid and has not been validated against depth."
+  ]
+}

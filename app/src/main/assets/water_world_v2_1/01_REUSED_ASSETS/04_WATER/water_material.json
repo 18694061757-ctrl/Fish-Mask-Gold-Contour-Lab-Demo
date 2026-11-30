@@ -1,0 +1,10 @@
+{
+  "albedo": "04_WATER/waterbed.png",
+  "normal": "04_WATER/water_normal_tangent.png",
+  "caustics_height": "04_WATER/caustics/caustics_height.png",
+  "relative_depth": "04_WATER/water_relative_depth_16bit.png",
+  "color_space": "sRGB for color; linear for data maps",
+  "normal_convention": "tangent space, +Y down in image coordinates",
+  "depth_semantics": "relative 0.12..1 depth ramp; not physically measured",
+  "caustics_semantics": "deterministic procedural authoring texture; not extracted from the master"
+}

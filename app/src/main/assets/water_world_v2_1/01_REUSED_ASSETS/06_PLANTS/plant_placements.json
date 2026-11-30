@@ -1,0 +1,41 @@
+{
+  "coordinate_space": "normalized canvas; visual estimate",
+  "plants": [
+    {
+      "id": "plant_left",
+      "asset": "06_PLANTS/plant_left/plant_left.png",
+      "mask": "10_DEPTH/occlusion_masks/plant_left_alpha.png",
+      "placement_estimate": {
+        "anchor": [
+          0.24,
+          0.765
+        ],
+        "scale": [
+          0.34,
+          0.4
+        ],
+        "root_at_v": 1.0
+      },
+      "semantic_geometry": "single RGBA cutout; leaves not separately rigged",
+      "confidence": "LOW"
+    },
+    {
+      "id": "plant_right",
+      "asset": "06_PLANTS/plant_right/plant_right.png",
+      "mask": "10_DEPTH/occlusion_masks/plant_right_alpha.png",
+      "placement_estimate": {
+        "anchor": [
+          0.78,
+          0.765
+        ],
+        "scale": [
+          0.22,
+          0.36
+        ],
+        "root_at_v": 1.0
+      },
+      "semantic_geometry": "single RGBA cutout; leaves not separately rigged",
+      "confidence": "LOW"
+    }
+  ]
+}

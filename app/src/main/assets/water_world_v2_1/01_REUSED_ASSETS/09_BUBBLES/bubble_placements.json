@@ -1,0 +1,106 @@
+{
+  "coordinate_space": "normalized canvas; visual estimate",
+  "bubbles": [
+    {
+      "id": "B01",
+      "center": [
+        0.588,
+        0.116
+      ],
+      "radius_d": 0.012,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B02",
+      "center": [
+        0.847,
+        0.143
+      ],
+      "radius_d": 0.011,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B03",
+      "center": [
+        0.867,
+        0.217
+      ],
+      "radius_d": 0.017,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B04",
+      "center": [
+        0.083,
+        0.259
+      ],
+      "radius_d": 0.009,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B05",
+      "center": [
+        0.066,
+        0.292
+      ],
+      "radius_d": 0.007,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B06",
+      "center": [
+        0.079,
+        0.552
+      ],
+      "radius_d": 0.012,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B07",
+      "center": [
+        0.8,
+        0.69
+      ],
+      "radius_d": 0.017,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B08",
+      "center": [
+        0.665,
+        0.818
+      ],
+      "radius_d": 0.013,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    },
+    {
+      "id": "B09",
+      "center": [
+        0.266,
+        0.858
+      ],
+      "radius_d": 0.018,
+      "depth": "MIXED",
+      "confidence": "LOW"
+    }
+  ],
+  "motion_estimate": {
+    "rise_px_per_second": [
+      10,
+      24
+    ],
+    "lateral_drift_px": [
+      -8,
+      8
+    ],
+    "seed": 42
+  }
+}

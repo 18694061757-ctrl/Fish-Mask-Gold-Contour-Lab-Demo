@@ -32,6 +32,10 @@ import com.yujian.fishmasklab.runtime.RuntimeTelemetry
 import com.yujian.fishmasklab.runtime.ShutdownPhase
 import com.yujian.fishmasklab.runtime.SlimSamSegmenter
 import com.yujian.fishmasklab.runtime.YoloxFishDetector
+import com.yujian.fishmasklab.integration.orb.task.DisplayBitmapLeaseRegistry
+import com.yujian.fishmasklab.integration.orb.task.DisplayBitmapUploadLease
+import com.yujian.fishmasklab.integration.orb.task.PhotoTextureUploadReceipt
+import com.yujian.fishmasklab.integration.orb.task.PhotoTextureUploadRequest
 import java.io.File
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
@@ -54,6 +58,7 @@ data class FishMaskUiState(
   val pipelineState: PipelineState = PipelineState.EMPTY,
   val photoGenerationId: Long = 0L,
   val displayBitmap: Bitmap? = null,
+  val uploadedPhotoGenerationId: Long? = null,
   val coordinateMapper: ImageCoordinateMapper? = null,
   val contourData: ContourData? = null,
   val errorReason: RecognitionErrorReason? = null,
@@ -69,6 +74,7 @@ data class FishMaskUiState(
   val classifierResult: FishClassifierResult? = null,
   val contourIdentity: String? = null,
   val contourStableRevealKey: String? = null,
+  val fishBranchArrivalIdentity: String? = null,
 ) {
   val isProcessing: Boolean
     get() = pipelineState == PipelineState.PHOTO_SELECTED ||
@@ -120,6 +126,7 @@ class FishMaskViewModel internal constructor(
   private var shutdownJob: Job? = null
 
   private val photoGenerationCounter = AtomicLong(0L)
+  private val displayBitmapLeases = DisplayBitmapLeaseRegistry()
   private var workBitmap: Bitmap? = null
   @Volatile
   private var currentDetection: FishDetection? = null
@@ -176,6 +183,10 @@ class FishMaskViewModel internal constructor(
               pipelineState = event.state,
               contourData = if (event.state == PipelineState.ERROR) null else event.contourData ?: curr.contourData,
               contourIdentity = contourIdentity,
+              fishBranchArrivalIdentity = if (
+                event.state == PipelineState.ERROR ||
+                (event.contourData != null && contourIdentity != curr.contourIdentity)
+              ) null else curr.fishBranchArrivalIdentity,
               contourStableRevealKey = if (
                 event.state == PipelineState.ERROR ||
                 (event.contourData != null && contourIdentity != curr.contourIdentity)
@@ -315,7 +326,7 @@ class FishMaskViewModel internal constructor(
     speciesRevealRecordedKeys.clear()
     currentDetection = null
 
-    val oldDisplay = _uiState.value.displayBitmap
+    val oldGenerationId = _uiState.value.photoGenerationId
     val oldWork = workBitmap
     workBitmap = null
 
@@ -324,10 +335,12 @@ class FishMaskViewModel internal constructor(
         pipelineState = PipelineState.PHOTO_SELECTED,
         photoGenerationId = generationId,
         displayBitmap = null,
+        uploadedPhotoGenerationId = null,
         coordinateMapper = null,
         contourData = null,
         contourIdentity = null,
         contourStableRevealKey = null,
+        fishBranchArrivalIdentity = null,
         classifierStatus = FishClassificationStatus.IDLE,
         classifierResult = null,
         errorReason = null,
@@ -343,7 +356,8 @@ class FishMaskViewModel internal constructor(
       runCatching { prevClassifierJob?.join() }
       runCatching { prevJob?.join() }
       slimSamSegmenter.clearPhotoEmbeddingCache()
-      recycleSafely(oldDisplay, oldWork)
+      displayBitmapLeases.requestOwnerRelease(oldGenerationId)
+      recycleSafely(oldWork)
 
       ensureActive()
       if (photoGenerationCounter.get() != generationId || coordinator.isShutdownRequested()) {
@@ -356,12 +370,14 @@ class FishMaskViewModel internal constructor(
           recycleSafely(loaded.displayBitmap, loaded.workBitmap)
           return@launch
         }
+        displayBitmapLeases.registerOwner(generationId, loaded.displayBitmap)
         workBitmap = loaded.workBitmap
         _uiState.update {
           it.copy(
             pipelineState = PipelineState.PHOTO_SELECTED,
             photoGenerationId = generationId,
             displayBitmap = loaded.displayBitmap,
+            uploadedPhotoGenerationId = null,
             coordinateMapper = loaded.mapper,
             contourData = null,
             errorReason = null,
@@ -391,12 +407,15 @@ class FishMaskViewModel internal constructor(
         )
         if (startedTaskId < 0L) {
           workBitmap = null
-          _uiState.update { curr -> curr.copy(displayBitmap = null, coordinateMapper = null) }
-          recycleSafely(loaded.displayBitmap, loaded.workBitmap)
+          displayBitmapLeases.requestOwnerRelease(generationId)
+          _uiState.update { curr -> curr.copy(displayBitmap = null, coordinateMapper = null, uploadedPhotoGenerationId = null) }
+          recycleSafely(loaded.workBitmap)
           return@launch
         }
         activeTaskId = startedTaskId
       } catch (e: Exception) {
+        recycleSafely(workBitmap)
+        workBitmap = null
         if (isActive && photoGenerationCounter.get() == generationId && !coordinator.isShutdownRequested()) {
           _uiState.update {
             it.copy(
@@ -406,6 +425,51 @@ class FishMaskViewModel internal constructor(
             )
           }
         }
+      }
+    }
+  }
+
+  /** Acquires the current EXIF-corrected display Bitmap for one GL upload attempt. */
+  fun createPhotoTextureUploadRequest(
+    photoGenerationId: Long,
+    layoutRevision: Long,
+  ): PhotoTextureUploadRequest? {
+    val current = _uiState.value
+    if (current.photoGenerationId != photoGenerationId) return null
+    val mapper = current.coordinateMapper ?: return null
+    val bitmap = current.displayBitmap ?: return null
+    val lease: DisplayBitmapUploadLease = displayBitmapLeases.acquire(photoGenerationId) ?: return null
+    if (lease.bitmap !== bitmap || bitmap.isRecycled) {
+      lease.close()
+      return null
+    }
+    return PhotoTextureUploadRequest(
+      photoGenerationId = photoGenerationId,
+      lease = lease,
+      coordinateMapper = mapper,
+      originalWidth = mapper.origWidth,
+      originalHeight = mapper.origHeight,
+      layoutRevision = layoutRevision,
+      requestTimestampNs = SystemClock.elapsedRealtimeNanos(),
+    )
+  }
+
+  fun currentPhotoGenerationId(): Long = _uiState.value.photoGenerationId
+
+  fun onPhotoTextureUploadReceipt(receipt: PhotoTextureUploadReceipt) {
+    _uiState.update { current ->
+      if (current.photoGenerationId != receipt.photoGenerationId) current
+      else current.copy(uploadedPhotoGenerationId = receipt.photoGenerationId.takeIf { receipt.success })
+    }
+  }
+
+  fun onFishEnergyArrived(photoGenerationId: Long, contourIdentity: String, timestampNs: Long) {
+    if (timestampNs <= 0L || contourIdentity.isBlank()) return
+    _uiState.update { current ->
+      if (current.photoGenerationId != photoGenerationId || current.contourIdentity != contourIdentity || current.contourData == null) {
+        current
+      } else {
+        current.copy(fishBranchArrivalIdentity = contourIdentity)
       }
     }
   }
@@ -840,6 +904,7 @@ class FishMaskViewModel internal constructor(
     _uiState.update {
       it.copy(
         pipelineState = PipelineState.PLAYING,
+        fishBranchArrivalIdentity = null,
         contourStableRevealKey = if (wasAlreadyRevealed) it.contourStableRevealKey else null,
         replayToken = it.replayToken + 1,
       )
@@ -1011,7 +1076,7 @@ class FishMaskViewModel internal constructor(
     cachedClassifierResult = null
     cachedClassifierStatus = null
     currentDetection = null
-    val oldDisplay = _uiState.value.displayBitmap
+    val oldGenerationId = _uiState.value.photoGenerationId
     val oldWork = workBitmap
     workBitmap = null
 
@@ -1031,7 +1096,8 @@ class FishMaskViewModel internal constructor(
       runCatching { prevClassifierJob?.join() }
       runCatching { prevJob?.join() }
       slimSamSegmenter.clearPhotoEmbeddingCache()
-      recycleSafely(oldDisplay, oldWork)
+      displayBitmapLeases.requestOwnerRelease(oldGenerationId)
+      recycleSafely(oldWork)
     }
     pendingCleanupJobs.add(job)
     job.invokeOnCompletion { pendingCleanupJobs.remove(job) }
@@ -1066,7 +1132,7 @@ class FishMaskViewModel internal constructor(
       classifierJob = null
       currentClassifierIdentity = null
       currentDetection = null
-      val oldDisplay = _uiState.value.displayBitmap
+      val oldGenerationId = _uiState.value.photoGenerationId
       val oldWork = workBitmap
       workBitmap = null
       _uiState.update {
@@ -1091,7 +1157,7 @@ class FishMaskViewModel internal constructor(
           coordinator.recordPhase(ShutdownPhase.WAIT_VIEWMODEL_LOAD_JOB)
           coordinator.closeNativeResources(
             recycleBitmaps = {
-              recycleSafely(oldDisplay)
+              displayBitmapLeases.requestOwnerRelease(oldGenerationId)
               coordinator.recordPhase(ShutdownPhase.RECYCLE_DISPLAY_BITMAP)
               recycleSafely(oldWork)
               coordinator.recordPhase(ShutdownPhase.RECYCLE_WORK_BITMAP)
