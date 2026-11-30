@@ -1,0 +1,12 @@
+{
+  "branch": "main",
+  "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+  "commits_since_previous_known_main": [
+    "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0\t614f25495e22175526e68e84ec1ca32fc3707e16\tfix: close P0-01 API36 evidence validation"
+  ],
+  "historical_package_source_head": "d2a455d01e9af89a2acb99f387c9a47181428a67",
+  "note": "Current Main was re-fetched; source file blobs in this archive are locked to this current Main. See SOURCE_MAIN_DELTA_AUDIT.md for the newly observed commit and changed-path audit.",
+  "previous_known_main": "614f25495e22175526e68e84ec1ca32fc3707e16",
+  "remote_url": "https://github.com/pan277942135/AI-Orb-Demo.git",
+  "repository": "pan277942135/AI-Orb-Demo"
+}

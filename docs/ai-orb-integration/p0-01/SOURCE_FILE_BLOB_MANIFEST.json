@@ -1,0 +1,821 @@
+[
+  {
+    "bundle_path": "02_SOURCE_CODE/gl_dependencies/com/example/orb/config/AIOrbConfig.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "b537a02c2152c8c96ff9805c4a78695452b44e55",
+    "path": "app/src/main/java/com/example/orb/config/AIOrbConfig.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "864368e0ee6124a6a3b2c67be9c99df0db1892c0516479cd1faa4e35ccd9de6b",
+    "size_bytes": 5683
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/gl_dependencies/com/example/orb/geometry/OrbGeometryBuilder.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "9f94d23513db81cd31775775b35af7f84fac96ca",
+    "path": "app/src/main/java/com/example/orb/geometry/OrbGeometryBuilder.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "6e5d69ad99dd5cd863aba651a2ff1813a996cd65e9420c84afb56ca981c72069",
+    "size_bytes": 19617
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/gl_dependencies/com/example/orb/gl/CoreFluidShaders.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "f2dc178709ffcb7a90a5644dedafec6f3c0ccdc4",
+    "path": "app/src/main/java/com/example/orb/gl/CoreFluidShaders.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "d8e75014bba18ed83bbe686837842d9ccf36a41d00935925e3f86e14f1b0cc36",
+    "size_bytes": 59326
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/gl_dependencies/com/example/orb/gl/RibbonOpticsShaders.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "7492ff2ef33c9596425a2a988e60acebc989d8d7",
+    "path": "app/src/main/java/com/example/orb/gl/RibbonOpticsShaders.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "4bf0890ee3860dbfa213bbdf7b6b09c72eeaf3a042773d779dda13b5a7d37c87",
+    "size_bytes": 26712
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbBackground.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "39605e61370785171adeaad56268b4aaee4ba37e",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbBackground.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "fb5d3901eedb6d63d722e065221bd73a842db8f8cd7ed2feb5c86ccc750b825f",
+    "size_bytes": 1537
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbCore.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "0b0d34b5aca49a4a8487af452011ad92140eef02",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbCore.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "9f1db4c39423a67805eb7323d482aa901a803f3701f675d90ea64eccfe080d44",
+    "size_bytes": 2384
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbEnergyHighlights.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "0c84011f52a63a7be14e5ac25da52b496d7de023",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbEnergyHighlights.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "b92d6bfed9b5511cf470d9835ce19acba66a06307bc446449c1b01a50b5abd24",
+    "size_bytes": 7409
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbInnerFluid.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "0de3edbb33bb3bcfe3ea9888d37175fb56bebb34",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbInnerFluid.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "d989d7b39d8bb51091a68f359b84c8147b8455139d375062d16ff73478abc43f",
+    "size_bytes": 2996
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbLighting.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "f031735e1c9c6941d200c249dc2408469a62478c",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbLighting.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "d1be97033caac139cc12729c6b0f07d1f38aa26a81aafcbb749111f9d588b23f",
+    "size_bytes": 1444
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbMotionController.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "0853978fca78eeda1e10e6708bb9c9b9c6a762e8",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbMotionController.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "1c6b8410bc3cdfa2027cfbce8fbf2b757caa7c3467968b76ae8a734e84961f4a",
+    "size_bytes": 12971
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbOrbitRibbons.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "abdf206d86c4c2999e173d2cf74102e8804f3d1c",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbOrbitRibbons.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "8bc4eed0554ed45fd64fc73fde1b9a84b3b238e076bf3e3acebbd7e721b9931c",
+    "size_bytes": 34824
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbParticles.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "cd02672bb28aa8745c3a275f449c83ab6c7bc2b9",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbParticles.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "b0d1877b8b4501cab9b255b15ee45664fe8f7e648b72cb64d603eb8f0ec3286d",
+    "size_bytes": 6173
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbPostProcessing.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "df9992adf3b3f99c81cbb549f4a94fc806d8fce8",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbPostProcessing.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "e2fdf94e589ecfa1a4432bd1770ebdb21b6e10df8b160fc311a08666adccac15",
+    "size_bytes": 8460
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/AIOrbScene.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "9cf8f99775b6c5be61bbc16c4e890fd69f1f6b3d",
+    "path": "app/src/main/java/com/example/orb/scene/AIOrbScene.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "3d08f491191e6c217c004cebabd865b45d2e60bf380f4a7898a88c8fb52b5395",
+    "size_bytes": 43078
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/FrameTelemetryStats.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "71eb7e13c619708687e4f51e5dd1d4b1fd3d5367",
+    "path": "app/src/main/java/com/example/orb/scene/FrameTelemetryStats.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "c72a31cc4be72858b9179d782fa3cd681fbc4098c8cf2c7d69fc8868eaa25452",
+    "size_bytes": 4636
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/scene/OrbFluidVolumeRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "90b26e4462475624c872b6d0f08347172ecd429a",
+    "path": "app/src/main/java/com/example/orb/scene/OrbFluidVolumeRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "8143e9f1c8ecdf05b4d9b51d9eb18cf2d8f94adfa96edb2e6f4dfeca6b3ba459",
+    "size_bytes": 20567
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/OrbViewportTransform.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "5123ec08b57ead618e29496ec2a620920a088a7a",
+    "path": "app/src/main/java/com/example/orb/task/OrbViewportTransform.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "cd35dcaaac7d5dd05e8e77c3595cc4611d4a0fcea423264f87d9a60050074821",
+    "size_bytes": 4554
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PerimeterArcLengthTable.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "27ad0844857c600f3ba79c5a618d1ced7683177f",
+    "path": "app/src/main/java/com/example/orb/task/PerimeterArcLengthTable.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "42746dbc7244a7d814c16e1e00853311095fcb7513b10ade4e60a190d5bf41e8",
+    "size_bytes": 2721
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PerimeterPathGeometry.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "b0a59a99ac9d0386102e01674ba26f1785451e19",
+    "path": "app/src/main/java/com/example/orb/task/PerimeterPathGeometry.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "9e0585427050639dc9d7f03291530b00013c3acc5d66fccf3ed9c9e815cd6bfe",
+    "size_bytes": 8546
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PerimeterRibbonMeshBuilder.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "41a8e136eda2c24dfc618234108f3f8b8cc2ed72",
+    "path": "app/src/main/java/com/example/orb/task/PerimeterRibbonMeshBuilder.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "7c82cdc1700cc260e496c7a9f0dbfb0328fd93126375a0a9f5c3b1ac212f7290",
+    "size_bytes": 9328
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PerimeterWaterLightRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "64f07889170b6cf7cfeedf8ba81801dbd8f6a67e",
+    "path": "app/src/main/java/com/example/orb/task/PerimeterWaterLightRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "b001b7284474a30be398a7c5aeb691334d26d9c001eee8b2d2082394e7fbede7",
+    "size_bytes": 30685
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PhotoColorPipeline.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "90e7b0352282cccbc9b8a3499619fe568be9f7ac",
+    "path": "app/src/main/java/com/example/orb/task/PhotoColorPipeline.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "30d8b235f8b78bc9152a8ca3b0cc3a149e38cc31a9289dd1c5293e7dc6ddb2fc",
+    "size_bytes": 3722
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PhotoFrameGeometry.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "66c2d1a3e3150d9ffd19b3aca1b614379a188fca",
+    "path": "app/src/main/java/com/example/orb/task/PhotoFrameGeometry.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "744d1280c11e36f75823406fba7b2cf5c8fb332b88523183fc492521febe0236",
+    "size_bytes": 4153
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PhotoSourceDecoder.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "263f74e8a0a1943a1d11bfa5d8fe824a473e4d42",
+    "path": "app/src/main/java/com/example/orb/task/PhotoSourceDecoder.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "e9d47fe31d29260fd0cc745bac7f68f5938620b8389849961e22a38b16b1699a",
+    "size_bytes": 7078
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PhotoTextureRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "24b548b044dae53f00273c40734237758de24942",
+    "path": "app/src/main/java/com/example/orb/task/PhotoTextureRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "945400a0ff33dee0a6c119018b1a1617524ec8710ff77b7994300ed81f2a17af",
+    "size_bytes": 9572
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/PhotoUvTransform.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "c8263b8f004e5961229c993d102cf1e0ea381e9b",
+    "path": "app/src/main/java/com/example/orb/task/PhotoUvTransform.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "f724ffdd65d9cfd7d7a8ad1866d60673da58b67e6d81b0b9b17082fc0b97f2ff",
+    "size_bytes": 2053
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2DebugOptions.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "c3c7a6a5a9c1f6785109749e097a8aac1b1eb3f7",
+    "path": "app/src/main/java/com/example/orb/task/Tab2DebugOptions.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "101e779d13a4c93c91e071a3729272a19dc9f79c61df3a4a5541ad6d4aa3dd1a",
+    "size_bytes": 1650
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2IndependentPerimeterController.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "8dda01e8e063413e57fb871492e6bf6fe7d47c2d",
+    "path": "app/src/main/java/com/example/orb/task/Tab2IndependentPerimeterController.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "c051b4b2f19055fd9c1c57143fc70fcb1512ff14f1466685fbb5a99a9f19261d",
+    "size_bytes": 5744
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2LayoutGeometry.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "ebb6d3587a7b7de6ce6532917b8b0fc66395b18e",
+    "path": "app/src/main/java/com/example/orb/task/Tab2LayoutGeometry.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "9320ae96974d47d0d7e3a525c37e327b7d4f4133b739c130073c1dcb81eed4ca",
+    "size_bytes": 12679
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2PerimeterGpuTextures.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "44853811ca998b1ebe95af13c0eb757ff883cbeb",
+    "path": "app/src/main/java/com/example/orb/task/Tab2PerimeterGpuTextures.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "3b9df1546b64c86bbe895955dbef93f6ff0f87b04d7a0cb665cef9bf84452cad",
+    "size_bytes": 8491
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2UnderwaterBackgroundRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "722007182472801ec59ee2ae4ca40de2fbdef6f5",
+    "path": "app/src/main/java/com/example/orb/task/Tab2UnderwaterBackgroundRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "97f2dcdad233d09a529a51551f39c21cdaaffe15a9236ea7cc84c9208c0e29e1",
+    "size_bytes": 7394
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/Tab2WaterWorldSceneRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "56a2758f0b6380aa8d77f9379f20ea254451291f",
+    "path": "app/src/main/java/com/example/orb/task/Tab2WaterWorldSceneRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "c6568af0581d6f2363512894b6d5fbe9c223e4bef198aecc4cbe36907e9b5787",
+    "size_bytes": 26239
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskEnergyController.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "ed458a478fcfeb27309dcf01a00cb34b2585c7c8",
+    "path": "app/src/main/java/com/example/orb/task/TaskEnergyController.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "8b5d36c36c74856fd02d0f5fdbc653706bd073001e9e1219e07c89dbe100ad55",
+    "size_bytes": 17387
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskEnergyEvidence.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "e6c5d69e25c79bdb538040de7caac287b183d915",
+    "path": "app/src/main/java/com/example/orb/task/TaskEnergyEvidence.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "28348b05ed552a117c420f07af2d858ccdf603b6f3d8e3cc1e41977deb5b7d66",
+    "size_bytes": 6542
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskEnergyGeometry.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "42d811cb3463d11fd41c0039f01aa21fad057763",
+    "path": "app/src/main/java/com/example/orb/task/TaskEnergyGeometry.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "a8f6b77182bca6f41aa10764c42ddbf1d1cce8d90e70faba95f4cd89bb611100",
+    "size_bytes": 9430
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskEnergyRibbonRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "e1830ce5b7c5717e198916bf8c4b713879436258",
+    "path": "app/src/main/java/com/example/orb/task/TaskEnergyRibbonRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "822a9489fa3087e69f9c2ba8c1fe73a838df03f82acdba658502a78b930307dc",
+    "size_bytes": 6794
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskGpuEvidenceCapture.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "c36d5c53e2938049dee4436f11c2cfd26ea21657",
+    "path": "app/src/main/java/com/example/orb/task/TaskGpuEvidenceCapture.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "42ad4dad5addb5a6be32e900c9100e54709b9f72bf8d5b8876a9f3a2fca55387",
+    "size_bytes": 11124
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskSceneLayoutSnapshot.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "2a5d3f9971ef53b44f57f18fc506883dee92214f",
+    "path": "app/src/main/java/com/example/orb/task/TaskSceneLayoutSnapshot.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "21a2a9a9bfdc914b488d8493e06022ac27fc4f03cff707e27f646550444d260d",
+    "size_bytes": 3233
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/task_energy/com/example/orb/task/TaskWaterLightShaders.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "7fd17c35cfe88d4e6a48846520c59f5c0b75e1c7",
+    "path": "app/src/main/java/com/example/orb/task/TaskWaterLightShaders.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "82d9e07c52cbb19b15f8c321459428df92f7d2586ea08dbdd67f38cf3be5f6d4",
+    "size_bytes": 34162
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/gl_dependencies/com/example/orb/ui/Tab2WaterWorldCanvas.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "cb56156e93833dcab264169eccdd31e371ea9b5a",
+    "path": "app/src/main/java/com/example/orb/ui/Tab2WaterWorldCanvas.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "7bc93e5c873b99a7543c230ceea75a21a48800bca237550ecb0b726b115b1bff",
+    "size_bytes": 4120
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/MasterFidelityV32.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "645273df583bb15200e59b166476f35456ce1c80",
+    "path": "app/src/main/java/com/example/orb/v3/MasterFidelityV32.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "c3c7cae4037c9723bf5e097f688231b7fe45e38f4968d004c4ac4693e1b2728b",
+    "size_bytes": 23230
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/OrbCameraSnapshot.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "4f0f135bc1682d6efe8f78b92286a4370bf4d163",
+    "path": "app/src/main/java/com/example/orb/v3/OrbCameraSnapshot.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "00f94cb0ab535a50e5868d1d373326bbb08ce2eedcd73c4aa1298fde5b2bb08f",
+    "size_bytes": 7521
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/OrbGpuReferenceCapture.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "1323eba714da51bbef00691252ceec3a9907ec39",
+    "path": "app/src/main/java/com/example/orb/v3/OrbGpuReferenceCapture.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "4788dd8a11d420f4fde2e1c661dd3785d79188499f0f844f834eee26fe79e8c0",
+    "size_bytes": 22625
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/OrbV3AssetManifest.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "923f9040ec46305ef1f7446c7333acb23bd6298b",
+    "path": "app/src/main/java/com/example/orb/v3/OrbV3AssetManifest.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "2373b08e24cd43f513abc44cf5ecfef62339c5460061db9a589a3f72c4088e83",
+    "size_bytes": 5244
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/OrbVolumeTexture3D.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "06d677a8361921912d4945577d11961f5f14998a",
+    "path": "app/src/main/java/com/example/orb/v3/OrbVolumeTexture3D.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "fc37222e3921c846ad63c425053138bd5456d3126a0da65114a689c2d6193fbb",
+    "size_bytes": 19145
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/OrbWebpAssetLoader.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "e61a11a90f6382556b0bd0ffa4cd717470de3774",
+    "path": "app/src/main/java/com/example/orb/v3/OrbWebpAssetLoader.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "38834a993045857478dab45e450def8afa154861963e8b0198d6958244a77887",
+    "size_bytes": 5574
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/orb_core/com/example/orb/v3/ReferenceMeniscusProfile.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "3ccbb434a028b61de636118d8f99f4cb9a83a85a",
+    "path": "app/src/main/java/com/example/orb/v3/ReferenceMeniscusProfile.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "f509278d4572a8e095f029ece1b735d72bdc7105bfeb83710c7541132bf42272",
+    "size_bytes": 2904
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/TransitionMaskCapture.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "eefec6200d6d0c6e69ec3cfd09db58e222938589",
+    "path": "app/src/main/java/com/example/waterworld/TransitionMaskCapture.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "0cdd9df7978e262bd1cfad1729302e172bbf5b34bb00b47c42bcffdce059c534",
+    "size_bytes": 31331
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldAssetLoader.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "3682b5563b872ddd05803f6d12faef99c8ef3194",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldAssetLoader.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "22f330e279ccea0c5ac6f1f53864665ea92b957e61f501ff8087e1befa76be43",
+    "size_bytes": 2438
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldAssetStaging.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "4be97336179c99b2e37519d1272177cc7bcb2f0c",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldAssetStaging.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "a75affca895f866b7d507ebd4a5ba37e780da4a4b398dc6e585f3377931ac17d",
+    "size_bytes": 5466
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldCoreMotionAdapter.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "df78ba81370358dcdce172cb6eee4b1dad86aa66",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldCoreMotionAdapter.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "c6b0fa65df89671718731a7f606820607e79a55e85591cfa3bf6677335695c93",
+    "size_bytes": 12070
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldDynamicFrameSnapshot.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "c593c7b0677cfe6d8b9f709b62616d87de36e941",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldDynamicFrameSnapshot.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "613fb09a7fdc80e06ffd72bacffc5e50b4a725f816ae3cb40f90b75316794e04",
+    "size_bytes": 12284
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMesh.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "f5f177c0a222a7bb1e9798ed7b363f56694c8dc0",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMesh.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "986042ecf74cb942c4854618ee137c1609487ac23a2540a252e4cd45a264b600",
+    "size_bytes": 11205
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMotionContract.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "392b90919e16f351c9040297a520fc2bbc62546d",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMotionContract.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "12dec2d0e9fd5871a02abb97ef071340ebf58079f2fd5c881e1ec31b423c2899",
+    "size_bytes": 8148
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMotionEvaluator.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "e27e650585343f9c332fe244f228a32231a91931",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMotionEvaluator.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "8c9e2f813889d839b76b91b92a6fbd3e69f712be0554e2fc81d60824a8dd52cf",
+    "size_bytes": 31384
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMotionProfile.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "ad0aefc0493b6267553aa670e7056df67023c04f",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMotionProfile.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "75c18e05e86b176cea497e8da26327f2f0b3317a1a10410ff09f79a989e20e5c",
+    "size_bytes": 33906
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMotionRuntime.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "6f6ce8f5e182803c45ed5a3e68de735da913539e",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMotionRuntime.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "0b74890697be274e458be02dcda47f93136a02cbc4f156781d4eaf159fabe81e",
+    "size_bytes": 8704
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldMotionTimeline.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "123fcf6a8efed6db883a4ec409b8546c32cbfca7",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldMotionTimeline.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "5f2f951d13167a4031ef7b885b10a50bb14ed253bc52cce2f0de60e79eabc15e",
+    "size_bytes": 7123
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldProgram.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "d59cddb830d236a8e7e52ba43e7092277d0ca30a",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldProgram.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "332bc36f90eeb5cfe2e4a8b0ba88611ccec19bcf76c3960f8f8bd6ef7afa91bf",
+    "size_bytes": 4718
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldRenderGraph.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "5135551a1de8dc54c66187b812c73f3d8c08a2cc",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldRenderGraph.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "2ecd08f48980ac7c24551d113b55c12aed908a7f0ce7ff63c0aeb3ad4ce51366",
+    "size_bytes": 15946
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldRenderTarget.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "f673d28b86daec502fad4bf56402808039ea5ea8",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldRenderTarget.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "1228abda4f84571217c562533be87ca07f48bf6bd563c3d4d80c0cde353e5a93",
+    "size_bytes": 3755
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldRenderTargetPool.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "a2fb19d0888dacbd790a92376f54bb04a9639252",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldRenderTargetPool.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "61641143f4f86bd189a3fa38b7a16fb4b696d192eab158f5ff20cbb42b76c8be",
+    "size_bytes": 9171
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldResidentContractV1.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "9da26f0540cd6ec9965bfbae1be34cded4718620",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldResidentContractV1.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "8e05a971fb3c7a0e6b135dd00600d3efb827c533fb9a11202e36596bf0f3e5d2",
+    "size_bytes": 8693
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldResidentOrbitalMath.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "413985d92d0c45d76faeed8e98006b96eb5aaa44",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldResidentOrbitalMath.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "04291eeb7ded9f95cc41709f8bbb975fca777ef6d3fc0062e6fcf951becca801",
+    "size_bytes": 7613
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldSceneBindings.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "6a13b0b62b50b9f3858547032ec1c912bded209b",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldSceneBindings.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "4c45dcf003a0aff840db87a1b0a8477b666c40d555d3b44e76ba71c877232537",
+    "size_bytes": 14710
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldShaders.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "cf72a6fede4cbfd2cd547acbf92679b732ca82f1",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldShaders.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "a29968a3bbb874e1e78bf59177d2afddffe058ec89cce1ce5751252fefac2641",
+    "size_bytes": 45744
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldStaticRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "ea305080624586a4df9b58bf3501de5b33e1ab7a",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldStaticRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "ddfa35aeaad5464b4057d238f9884928ff3aebc78422fcf137a5bd39c949ab71",
+    "size_bytes": 88157
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/WaterWorldTextureCache.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "0d239b67239aee5ccb299ebca81fcc07d987d267",
+    "path": "app/src/main/java/com/example/waterworld/WaterWorldTextureCache.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "bce7aa6a5da91a74903a3df06bef7f056c922ac447c66e98aa87b6d5f9bcf4d3",
+    "size_bytes": 2663
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/transition/OrbGlyphTransitionController.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "391d982b37f10c17882b2ee383c76c57d8fa8c7c",
+    "path": "app/src/main/java/com/example/waterworld/transition/OrbGlyphTransitionController.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "f2ff0eb98974679dd8138b5a5a8f5a95eac2148f0585eb4b260bfe4b648a91a5",
+    "size_bytes": 7015
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/water_world_runtime/com/example/waterworld/transition/OrbGlyphTransitionRenderer.kt",
+    "commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0",
+    "git_blob_sha": "3683e61150217301dad3d746b6ed5adc213ca343",
+    "path": "app/src/main/java/com/example/waterworld/transition/OrbGlyphTransitionRenderer.kt",
+    "repository": "pan277942135/AI-Orb-Demo",
+    "sha256": "e9a21ecee1535cd166da7ebaf7564d116eea82ead75edbb7803defdc735f7853",
+    "size_bytes": 11207
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/app/FishMaskHomeScreen.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "dc6f2ba473c9956399f94d31e0f021714ffd4dfd",
+    "path": "app/src/main/java/com/yujian/fishmasklab/app/FishMaskHomeScreen.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "eb91f4f0d397394e332670d3fcb8bf656c23f3b5f435b374ce42367be37e06b5",
+    "size_bytes": 30759
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/app/FishMaskViewModel.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "4204d48eb9a70635a58e99103c34adcd742e4521",
+    "path": "app/src/main/java/com/yujian/fishmasklab/app/FishMaskViewModel.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "18aa3084fb2d49e6509284bda20837ce40b84803af6b107bbe8df8fdd7034196",
+    "size_bytes": 41034
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/app/ExifPhotoLoader.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "03f9714e0d776d42256ecfd876eea207b991d10a",
+    "path": "app/src/main/java/com/yujian/fishmasklab/app/ExifPhotoLoader.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "7428ee979969f8abdbb634766ff8eadad7c4ab2803d49d7b5491e15110908cc4",
+    "size_bytes": 11736
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/domain/ContourGeometry.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "6230c6a2a7cd3aa76d97b5cb157e42fa967ffe5f",
+    "path": "app/src/main/java/com/yujian/fishmasklab/domain/ContourGeometry.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "da1799fd94b716a33781bc4270e7676cbc80d78f0b9bd7926ee9205069a2d5a7",
+    "size_bytes": 13624
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/domain/ImageCoordinateMapper.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "a3d43144e905e871f2a2f73a7496083d9f4e22ce",
+    "path": "app/src/main/java/com/yujian/fishmasklab/domain/ImageCoordinateMapper.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "e6a65d9cbbb5e28aa47bb4965e095eefd7ed83fff349f7fe766920bad198a320",
+    "size_bytes": 7140
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/domain/MaskQualityGate.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "f89374f06c04ce73965cca2c05bf1db820b0d06e",
+    "path": "app/src/main/java/com/yujian/fishmasklab/domain/MaskQualityGate.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "fa294d0b6e0bca5f58f30082fdbd430832b9aa5598d43913fd0d0701da15023d",
+    "size_bytes": 8912
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/domain/Models.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "ab322404d4708b67f6c3d35a56e947ed4eec0637",
+    "path": "app/src/main/java/com/yujian/fishmasklab/domain/Models.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "62bf07845af8b1415a04c173493c28a4547ecaa31e237f4ab76e10ac671573b3",
+    "size_bytes": 4340
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/renderer/AnimationTimelineController.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "86afe6676930c1d7abed760e795922acce78685a",
+    "path": "app/src/main/java/com/yujian/fishmasklab/renderer/AnimationTimelineController.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "b0c37f774d9f47b5567aa8344c708397ac3337b3364173bd4691052209714e49",
+    "size_bytes": 6651
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/renderer/FishContourGlowCanvas.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "09aea1eca42f9c6d1f40e965e58bf6ee741ad49f",
+    "path": "app/src/main/java/com/yujian/fishmasklab/renderer/FishContourGlowCanvas.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "a1472c0e13b1cb6d24970449229dd03bdd1106f146c2ac7938f51e8957a212d1",
+    "size_bytes": 14118
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/renderer/WaterOverlayShader.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "5ca8430ce5a9ea7a61875dd0d6439294adc8ea90",
+    "path": "app/src/main/java/com/yujian/fishmasklab/renderer/WaterOverlayShader.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "e0472138abfe3ea612f6b4be04fbddd884c0128afb13f930a38f59e5055a3aae",
+    "size_bytes": 17323
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/RecognitionPipelineCoordinator.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "e41fcf7a9e8deec2cc6699e0a9f18d875a4ec947",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/RecognitionPipelineCoordinator.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "0097792eb3e42fb43c43bce16ba07db8f4aa805e5f7c67682557b9825f1cff44",
+    "size_bytes": 48171
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/NativeSessionGate.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "d9e80d295b113b34017600c09b234c9b4a791565",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/NativeSessionGate.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "3efd8bd7738e30b0d3ad0adcab4850534bde48a4e56d241c51b7ddf14977abea",
+    "size_bytes": 2274
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/SlimSamSegmenter.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "3e6cee8b70a00e8973b3e4266181d57b97099290",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/SlimSamSegmenter.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "7c6c6161feb523e33bf3c520fa42d34dfa1a54860f74d9f67ebea90b78160901",
+    "size_bytes": 31314
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/SlimSamImageProcessor.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "d5115b663d19d67a6a91b2481edf851a121be4d1",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/SlimSamImageProcessor.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "c55c4dfb764a416410e36136cb5ebad587dd1857bf2fc28bf936b86dadf70245",
+    "size_bytes": 10571
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/SlimSamVisionEncoder.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "24dacd470aa42ce85de92bd2df40bf87d2972859",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/SlimSamVisionEncoder.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "929f589549482a3669fce16f72b9646e41766ef9d5cbf642dd7b503586795077",
+    "size_bytes": 10896
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/SlimSamMaskDecoder.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "9830393846feedca997cc736ec83a67ab4ff6694",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/SlimSamMaskDecoder.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "87a70d76a439155385fa70b933aaafb81ce87ff7ebb25f5a4a9949efe1bd9185",
+    "size_bytes": 14330
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/SlimSamMaskPostProcessor.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "9cf4942eed3165b9437153bc8b71d2d07d985e94",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/SlimSamMaskPostProcessor.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "ee63bfdad031d51a36597ccead24a63bd73fac9f85f2d5220329f7e42c118f8f",
+    "size_bytes": 10334
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/YoloxFishDetector.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "ddc3cc06c3ec4ba883aa4822bf0639a83e024398",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/YoloxFishDetector.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "79b3ada778b1838450a4876d02c1a096b6411e0d577f64847d440fdb243a3959",
+    "size_bytes": 28002
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/FishSpeciesClassifier.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "94774ddf3a016150fe0e439bf3cf453da8397367",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/FishSpeciesClassifier.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "8818fa9a6fe09f3e17598132c25a57bd0bcfe37eb87745136a2976e9f3f6a63f",
+    "size_bytes": 9842
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/FishClassifierPreprocessor.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "14b38a7b0495e73721abcf7748893dfd2982bd42",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/FishClassifierPreprocessor.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "c7cfe8963e184da548d98d088a6b4292ed21350ffd11a3d183bf0870f8c1e27f",
+    "size_bytes": 5238
+  },
+  {
+    "bundle_path": "02_SOURCE_CODE/fish_mask_target/com/yujian/fishmasklab/runtime/FishClassifierResult.kt",
+    "commit": "3f7564d421ed922f604963d7475505c42fb5d25d",
+    "git_blob_sha": "36c6c18bfcdaaf501721a7310addb6b2bb5755ca",
+    "path": "app/src/main/java/com/yujian/fishmasklab/runtime/FishClassifierResult.kt",
+    "repository": "18694061757-ctrl/Fish-Mask-Gold-Contour-Lab-Demo",
+    "sha256": "25e84c8932498d9de58a7fdbeb520c80e2810b72f33de9d2f09209d5f2008a67",
+    "size_bytes": 2865
+  }
+]

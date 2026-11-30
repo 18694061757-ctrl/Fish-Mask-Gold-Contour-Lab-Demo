@@ -1,0 +1,28 @@
+{
+  "archives": [
+    {
+      "bytes": 11678323,
+      "git_blob_sha": "4d129a92508961dd2093a753748d6dc007cce96a",
+      "path": "releases/water-world-v2/WATER_WORLD_V2_ASSETS.zip",
+      "sha256": "6b85708fc5eccf8f5c130b1d9c48bfd59abc829b178db9dd0729b4ef7b065095",
+      "zip_crc": "PASS"
+    },
+    {
+      "bytes": 5597265,
+      "git_blob_sha": "18f49eabb52cdb8810f6f16221f00257c4ccb3f4",
+      "path": "docs/tab2/assets/TAB2_PERIMETER_HIFI_REFERENCE_ASSETS_V2.zip",
+      "sha256": "f724393fa8254b9d18543747ec356ded8a6e91dd61311d72a9a5028d174b0004",
+      "zip_crc": "PASS"
+    },
+    {
+      "bytes": 52480301,
+      "disposition": "audited; not copied wholesale",
+      "entries": 304,
+      "git_blob_sha": "3ed044c33b0dbb3dc99a0f872f384b5255509aea",
+      "path": "releases/water-world-v2-v21/TAB3_TRANSITION_RESOURCE_PACK_V1_3.zip",
+      "sha256": "15353563aa30b72e91ef28ce9fe987e113eb6eaafa4c7aeb4d6af1e8eec31ecd",
+      "zip_crc": "PASS"
+    }
+  ],
+  "source_commit": "3bdddf697a6286ab9fdc0495a0f0777dcc11dff0"
+}

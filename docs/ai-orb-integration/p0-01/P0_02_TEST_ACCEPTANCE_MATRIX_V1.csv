@@ -1,0 +1,17 @@
+﻿gate_id,test,input,procedure,expected,evidence,status
+G01,Source lock,two Main refs and mapped files,fetch and compare commits/blobs,all hashes exact,source blob manifest,PASS
+G02,Master identity,original PNG,"check Git blob, SHA, signature, dimensions",1672x941 RGB byte match,source lock,PASS
+G03,Visual geometry,native PNG,verify panel/photo/orb pixel and normalized coords,"reference bounds marked approximate, dynamic target layout",geometry JSON + CSV,PARTIAL
+G04,Migration map,locked Kotlin,"check paths, symbols, dependency imports and blobs",file-level traceability,migration CSV/JSON,PASS
+G05,Resource manifest,bundle payload,rehash members and provenance,no missing members; models external,resource manifest,PASS
+G06,ZIP integrity,resource ZIP,"CRC, hash, path, duplicate and empty checks",all pass,SHA256SUMS,PASS
+G07,Coordinate parity,Fit mapper and live GL,unit round-trip with corners/center/contour,within declared tolerance,P0-02 test evidence,NOT_TESTED
+G08,Bitmap ownership,A/B/C and upload receipts,switch before/during/after upload,"only latest generation, no early release",instrumentation trace,NOT_TESTED
+G09,GL lifecycle,API36 GL surface,pause/resume/context recreation/Z order,"no leak/duplicate shell, contour visible",API36 evidence,NOT_TESTED
+G10,Task Energy,live geometry and timeline,capture four path/contact events,true geometry milestones,event trace,NOT_TESTED
+G11,Perimeter,rounded frame/LUT,corner and seam continuity,continuous L1-L4,unit/GPU capture,NOT_TESTED
+G12,True-mask branch,four fixtures and actual masks,choose live perimeter and contour points,no BBox/fixed center,geometry report,NOT_TESTED
+G13,Contour stability,real Canvas receipts,identity/rect/gap/duration checks,<=150ms draw gap and >=1s,P0-02 test report,NOT_TESTED
+G14,Inference/reveal,Android model outputs,verify parallel inference and policy,no fake label; reveal after stable contour,Android/JUnit evidence,NOT_TESTED
+G15,Model duplication,target assets and archive,inspect paths and hash references,no model bytes copied,manifest audit,PASS
+G16,P0-02 Exact-HEAD archive,future P0-02 implementation commit,push approved P0-02 commit then clone and rehash,remote head and all implementation/evidence files match,P0-02 remote verification,NOT_TESTED

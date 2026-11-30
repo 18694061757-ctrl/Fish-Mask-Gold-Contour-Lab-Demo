@@ -1,0 +1,126 @@
+{
+  "NOT_TESTED": [
+    "API36 surface/Compose z-order",
+    "true-mask branch geometry",
+    "context loss recovery",
+    "actual KF01-KF06 render"
+  ],
+  "edges": [
+    {
+      "contract": "existing parallel model jobs",
+      "from": "viewmodel",
+      "to": "recognition"
+    },
+    {
+      "contract": "bitmap borrow, generation, mapper, upload receipt",
+      "from": "viewmodel",
+      "to": "gl_host"
+    },
+    {
+      "contract": "one GLES3 context",
+      "from": "gl_host",
+      "to": "scene"
+    },
+    {
+      "contract": "one glass shell owner",
+      "from": "scene",
+      "to": "water_world"
+    },
+    {
+      "contract": "WATER_INTERIOR only",
+      "from": "water_world",
+      "to": "orb_volume"
+    },
+    {
+      "contract": "shared monotonic clock",
+      "from": "scene",
+      "to": "task_energy"
+    },
+    {
+      "contract": "shared live photo geometry",
+      "from": "task_energy",
+      "to": "perimeter"
+    },
+    {
+      "contract": "live perimeter source",
+      "from": "perimeter",
+      "to": "fish_branch"
+    },
+    {
+      "contract": "quality-gated ContourData",
+      "from": "recognition",
+      "to": "fish_branch"
+    },
+    {
+      "contract": "arrival gates existing canvas",
+      "from": "fish_branch",
+      "to": "contour"
+    },
+    {
+      "contract": "stable receipt then reveal policy",
+      "from": "contour",
+      "to": "recognition"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "viewmodel",
+      "owns": "generation id, EXIF bitmap, inference jobs",
+      "type": "target_existing"
+    },
+    {
+      "id": "recognition",
+      "owns": "parallel YOLOX/SlimSAM/TFLite; model assets external",
+      "type": "target_existing"
+    },
+    {
+      "id": "gl_host",
+      "owns": "one GLES3 host and surface lifecycle",
+      "type": "new_p0_02"
+    },
+    {
+      "id": "scene",
+      "owns": "background, Water World, energy, photo, refraction, perimeter",
+      "type": "adapted_source"
+    },
+    {
+      "id": "water_world",
+      "owns": "single glass shell, ecology and front/back occlusion",
+      "type": "source_runtime"
+    },
+    {
+      "id": "orb_volume",
+      "owns": "drawVolumeOnly in WATER_INTERIOR only",
+      "type": "source_runtime"
+    },
+    {
+      "id": "task_energy",
+      "owns": "four Orb-photo flows and milestone events",
+      "type": "source_runtime"
+    },
+    {
+      "id": "perimeter",
+      "owns": "rounded photo perimeter L1-L4 and refraction",
+      "type": "source_runtime"
+    },
+    {
+      "id": "fish_branch",
+      "owns": "live perimeter to true contour",
+      "type": "new_p0_02"
+    },
+    {
+      "id": "contour",
+      "owns": "real Canvas, draw receipt, one-second stability",
+      "type": "target_existing"
+    },
+    {
+      "id": "models",
+      "owns": "model binaries recorded by SHA, not copied",
+      "type": "external_frozen"
+    }
+  ],
+  "protected_target_file_count": 21,
+  "schema_version": "1.0",
+  "source_kotlin_file_count": 70,
+  "status": "source and asset closure archived; device/runtime tests not run"
+}
