@@ -51,15 +51,25 @@ class PhotoTextureUploadQueue {
   }
 
   fun takeFor(photoGenerationId: Long): PhotoTextureUploadRequest? {
-    val (request, isCurrent) = synchronized(lock) {
-      val value = pending
-      pending = null
-      value to (value != null && value.photoGenerationId == photoGenerationId && latestGeneration == photoGenerationId)
+    var staleRequest: PhotoTextureUploadRequest? = null
+    val request = synchronized(lock) {
+      val value = pending ?: return@synchronized null
+      when {
+        value.photoGenerationId == photoGenerationId && latestGeneration == photoGenerationId -> {
+          pending = null
+          value
+        }
+        value.photoGenerationId < photoGenerationId || value.photoGenerationId < latestGeneration -> {
+          pending = null
+          staleRequest = value
+          null
+        }
+        // The caller is behind the queue's newest generation. Keep the future request for the
+        // renderer frame that observes that generation instead of consuming it prematurely.
+        else -> null
+      }
     }
-    if (!isCurrent) {
-      request?.lease?.close()
-      return null
-    }
+    staleRequest?.lease?.close()
     return request
   }
 
