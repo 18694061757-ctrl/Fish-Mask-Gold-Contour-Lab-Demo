@@ -66,6 +66,7 @@ jobs:
         if: always()
         run: |
           python3 - <<'PY'
+          import os
           import pathlib
           import sys
           import xml.etree.ElementTree as ET
