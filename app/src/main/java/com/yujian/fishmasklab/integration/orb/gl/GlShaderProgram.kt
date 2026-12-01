@@ -30,6 +30,9 @@ class GlShaderProgram(vertexSource: String, fragmentSource: String, label: Strin
 
   fun use() = GLES30.glUseProgram(programId)
 
+  /** Exposes the linked-program location for runtime inspection receipts. */
+  fun uniformLocation(name: String): Int = location(name)
+
   fun setInt(name: String, value: Int) = GLES30.glUniform1i(location(name), value)
   fun setFloat(name: String, value: Float) = GLES30.glUniform1f(location(name), value)
   fun setVec2(name: String, x: Float, y: Float) = GLES30.glUniform2f(location(name), x, y)

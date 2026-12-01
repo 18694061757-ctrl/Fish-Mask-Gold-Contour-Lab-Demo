@@ -8,8 +8,6 @@ import android.opengl.GLES30
 import android.os.Debug
 import com.yujian.fishmasklab.integration.orb.scene.OrbFluidVolumeRenderer
 import com.yujian.fishmasklab.integration.orb.v3.CoreVolumeLifecycleState
-import com.yujian.fishmasklab.integration.waterworld.transition.OrbGlyphTransitionController
-import com.yujian.fishmasklab.integration.waterworld.transition.OrbGlyphTransitionRenderer
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -117,32 +115,11 @@ internal class WaterWorldStaticRenderer(
     private var glassShellMaskTex = 0
     private var coreVolumeRenderer: OrbFluidVolumeRenderer? = null
     private var coreVolumeCamera: WaterWorldCoreMotionAdapter.AlignedVolumeCamera? = null
-    private val orbGlyphTransitionRenderer = OrbGlyphTransitionRenderer()
     private val transitionMaskCapture = TransitionMaskCapture()
     @Volatile private var lastCoreInspection: OrbFluidVolumeRenderer.CoreGpuInspection? = null
     @Volatile private var lastPresentViewport: PresentViewport? = null
     @Volatile private var presentedFrameId: Long = 0L
     @Volatile private var glErrorCount: Int = 0
-
-    internal fun setOrbGlyphTransitionListener(
-        listener: ((OrbGlyphTransitionRenderer.TransitionStatusSnapshot) -> Unit)?
-    ) {
-        orbGlyphTransitionRenderer.setOnStateChangedListener(listener)
-    }
-
-    internal fun submitOrbGlyphTransition(request: OrbGlyphTransitionRenderer.TransitionRequest) {
-        orbGlyphTransitionRenderer.submitRequest(request)
-    }
-
-    internal fun reportOrbGlyphPreGlFailure(
-        code: OrbGlyphTransitionController.TransitionErrorCode,
-        detail: String,
-    ) {
-        orbGlyphTransitionRenderer.reportPreGlFailure(code, detail)
-    }
-
-    internal fun currentOrbGlyphTransitionStatus(): OrbGlyphTransitionRenderer.TransitionStatusSnapshot =
-        orbGlyphTransitionRenderer.statusSnapshot()
 
     internal fun transitionMaskBindings(): List<TransitionMaskBindingKey> =
         allDraws.map { draw ->
@@ -765,15 +742,9 @@ internal class WaterWorldStaticRenderer(
             pool.copyColor(pool.diagnostic, pool.finalTarget, "present_diagnostic_${mode.name}")
         }
 
-        val orbGlyphTransitionStatus = if (mode == WaterWorldRenderGraph.DiagnosticMode.FINAL_SCENE) {
-            orbGlyphTransitionRenderer.renderPostFinalIfActive(
-                pool = pool,
-                opt = opt,
-                fullscreenVao = fullscreenVao,
-            )
-        } else {
-            orbGlyphTransitionRenderer.statusSnapshot()
-        }
+        // Fish species reveal remains owned by the Fish-Mask recognition flow. The standalone
+        // AI-Orb demo's Orb Glyph transition is intentionally outside this fused runtime.
+        val orbGlyphTransitionStatus = JSONObject().put("state", "NOT_INTEGRATED")
 
         GLES30.glDepthMask(true)
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, 0)
@@ -868,7 +839,7 @@ internal class WaterWorldStaticRenderer(
             .put("coreRotationMatOrthoError", coreValidation.maxOrthogonalityError.toDouble())
             .put("core3dGpuInspection", coreInspectionJson)
             .put("fboComplete", passRecords.all { it.fboComplete })
-            .put("orbGlyphTransition", orbGlyphTransitionStatus.toJson())
+            .put("orbGlyphTransition", orbGlyphTransitionStatus)
             .put("passPngSha256", passPngShas)
             .put("opticalPngSha256", opticalPngShas)
     }
@@ -1587,7 +1558,6 @@ internal class WaterWorldStaticRenderer(
     }
 
     fun release() {
-        orbGlyphTransitionRenderer.release()
         transitionMaskCapture.release()
         for (draw in allDraws) draw.mesh.release()
         allDraws.clear()
